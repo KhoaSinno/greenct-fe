@@ -1,26 +1,333 @@
 @import "tailwindcss";
 
+/* ============================================================
+   CANTHO GREEN EXPO 2027 — Cloned Design Tokens from GreenVN
+   Warm cream + deep forest green + golden amber palette
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FAF4EE;
+  --surface: #ffffff;
+  --surface-2: #F5EEE4;
+  --ink: #1E2A1F;
+  --muted: #5E6B60;
+  --line: #EADFD1;
+  --line-2: #DCCDBA;
+
+  --green: #105000;
+  --green-ink: #0E4600;
+  --green-soft: #EAF2E1;
+  --on-green: #ffffff;
+  --deep: #002A15;
+  --deep-2: #0A3A14;
+
+  --cta: #FFCF82;
+  --cta-ink: #2A1D03;
+  --gold: #FFCF82;
+  --lime: #C6EA8F;
+  --cream-2: #FFF6E6;
+
+  /* Category / Zone Accent Dots */
+  --agri: #c99a2e;
+  --craft: #c4643a;
+  --forest: #3f8a60;
+  --orn: #3c9b63;
+  --ok: #2a8a55;
+  --warn: #a6650d;
+  --danger: #b2432c;
+
+  /* Gradients & Glass */
+  --blk: linear-gradient(to top, #002A15 6%, #105000 100%);
+  --band-ov: linear-gradient(
+    180deg,
+    rgba(227, 244, 232, 0.94) 0%,
+    rgba(227, 244, 232, 0.84) 45%,
+    rgba(245, 250, 243, 0.96) 100%
+  );
+  --stage: radial-gradient(circle at 50% 30%, #ffffff 0%, #d6eadc 100%);
+  --glass: rgba(255, 255, 255, 0.9);
+  --glass-2: rgba(255, 255, 255, 0.96);
+
+  /* Radii & Shadows */
+  --r-sm: 12px;
+  --r: 18px;
+  --r-lg: 24px;
+  --shadow: 0 1px 2px rgba(16, 80, 0, 0.05), 0 12px 30px -14px rgba(16, 80, 0, 0.22);
+  --shadow-lg: 0 18px 50px rgba(8, 14, 10, 0.28);
+
+  /* Typography */
+  --f-body: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-cond: var(--font-barlow-condensed), "Barlow Condensed", "Inter Tight", sans-serif;
+  --f-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+  --bg: #0A1A10;
+  --surface: #11261A;
+  --surface-2: #173222;
+  --ink: #ECF3EA;
+  --muted: #A9BBAE;
+  --line: #21412D;
+  --line-2: #2C5139;
+
+  --green: #A8D97E;
+  --green-ink: #C6EA8F;
+  --green-soft: #1B3A25;
+  --on-green: #0A1A10;
+  --deep: #00150A;
+  --deep-2: #06260E;
+
+  --cta: #FFCF82;
+  --cta-ink: #2A1D03;
+  --cream-2: #1B3A25;
+
+  --band-ov: linear-gradient(
+    180deg,
+    rgba(10, 26, 16, 0.94) 0%,
+    rgba(13, 35, 22, 0.86) 50%,
+    rgba(10, 26, 16, 0.97) 100%
+  );
+  --stage: radial-gradient(circle at 50% 30%, #245e3e 0%, #0e2a1c 100%);
+  --glass: rgba(16, 44, 30, 0.9);
+  --glass-2: rgba(16, 44, 30, 0.97);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-cond {
+  font-family: var(--f-cond);
+}
+
+.font-mono-code {
+  font-family: var(--f-mono);
+}
+
+/* Container matching GreenVN 1340px */
+.gv-wrap {
+  width: 100%;
+  max-width: 1340px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Eyebrow Pill (.ey) */
+.gv-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-cond);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 13px;
+  background: var(--cream-2);
+  color: var(--green-ink);
+  border: 1px solid color-mix(in srgb, var(--cta) 70%, transparent);
+}
+
+/* Section Heading (.sh h2) */
+.gv-h2 {
+  font-family: var(--f-body);
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+:root[data-theme="dark"] .gv-h2 {
+  color: var(--cta);
+}
+
+/* Cards */
+.gv-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.gv-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-2);
+}
+
+/* Primary Golden CTA with animated diagonal sheen (.btn.lime -> --cta) */
+.gv-btn-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 11px 24px;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.gv-btn-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.gv-btn-cta::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  animation: gvshine 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gvshine {
+  0%,
+  65% {
+    left: -60%;
+  }
+  100% {
+    left: 140%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Glass secondary button */
+.gv-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 11px 22px;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.gv-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Forest Green Primary Button (.btn.pri) */
+.gv-btn-pri {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.gv-btn-pri:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Soft Sage Button (.btn.soft) */
+.gv-btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--green-soft);
+  color: var(--green-ink);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.gv-btn-soft:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* Ghost Button (.btn.ghost) */
+.gv-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.gv-btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+/* Drop cap for product story */
+.gv-dropcap::first-letter {
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.85;
+  font-weight: 800;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--green);
+}
+
+/* Audio equalizer animation for Edge TTS player */
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  animation: eqPulse 0.85s ease-in-out infinite;
+  transform-origin: bottom;
 }
