@@ -56,9 +56,9 @@
   --shadow-lg: 0 18px 50px rgba(8, 14, 10, 0.28);
 
   /* Typography */
-  --f-body: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-cond: var(--font-barlow-condensed), "Barlow Condensed", "Inter Tight", sans-serif;
-  --f-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --f-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-cond: "Barlow Condensed", "Inter Tight", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root[data-theme="dark"] {
@@ -107,6 +107,13 @@ body {
   font-family: var(--f-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 .font-cond {
