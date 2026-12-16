@@ -5,10 +5,13 @@ import { buildStorageKey, createUploadPresign } from "@/lib/storage";
 
 const ALLOWED_EXTENSIONS: Record<
   string,
-  { folder: "models" | "images" | "audio"; contentType: string; maxMB: number }
+  { folder: "models" | "images" | "audio" | "raw"; contentType: string; maxMB: number }
 > = {
   ".glb": { folder: "models", contentType: "model/gltf-binary", maxMB: 150 },
   ".usdz": { folder: "models", contentType: "model/vnd.usdz+zip", maxMB: 150 },
+  ".fbx": { folder: "raw", contentType: "application/octet-stream", maxMB: 150 },
+  ".obj": { folder: "raw", contentType: "text/plain", maxMB: 150 },
+  ".zip": { folder: "raw", contentType: "application/zip", maxMB: 200 },
   ".jpg": { folder: "images", contentType: "image/jpeg", maxMB: 15 },
   ".jpeg": { folder: "images", contentType: "image/jpeg", maxMB: 15 },
   ".png": { folder: "images", contentType: "image/png", maxMB: 15 },
@@ -32,7 +35,7 @@ export async function POST(req: NextRequest) {
     if (!rule) {
       return NextResponse.json(
         {
-          error: `Định dạng ${ext || "(trống)"} không được hỗ trợ ở bước upload trực tiếp. Hỗ trợ: .glb, .usdz, .webp, .jpg, .png, .mp3.`,
+          error: `Định dạng ${ext || "(trống)"} không được hỗ trợ. Hỗ trợ: .glb, .usdz, .fbx, .obj, .zip, .webp, .jpg, .png, .mp3.`,
         },
         { status: 400 }
       );

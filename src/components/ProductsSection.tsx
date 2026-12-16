@@ -52,7 +52,7 @@ export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
     e.preventDefault();
     e.stopPropagation();
     setSavedSlugs((prev) =>
-      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug],
     );
   };
 
@@ -73,8 +73,7 @@ export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
             Chọn bất kỳ sản phẩm nào để xem chi tiết thông tin, xoay mô hình{" "}
             <strong style={{ color: "var(--ink)" }}>3D</strong>, đặt thực tế
             tăng cường <strong style={{ color: "var(--ink)" }}>AR</strong> trên
-            Android/iOS và nghe giới thiệu bằng{" "}
-            <strong style={{ color: "var(--ink)" }}>Edge TTS</strong>.
+            đa nền tảng.
           </p>
         </div>
 
@@ -276,9 +275,7 @@ export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
                   >
                     <button
                       type="button"
-                      onClick={() =>
-                        setQuick3dProduct({ product, mode: "3d" })
-                      }
+                      onClick={() => setQuick3dProduct({ product, mode: "3d" })}
                       className="gv-btn-soft flex-1 !py-1.5 !px-3 text-xs"
                     >
                       <Box className="h-3.5 w-3.5" />

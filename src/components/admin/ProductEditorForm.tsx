@@ -149,6 +149,13 @@ export function ProductEditorForm({
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const [generatingTts, setGeneratingTts] = useState(false);
+  const [autoGround, setAutoGround] = useState(true);
+  const [convertJob, setConvertJob] = useState<{
+    id: string;
+    status: "QUEUED" | "PROCESSING" | "DONE" | "FAILED";
+    warnings?: string[];
+    errorLog?: string | null;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "error" | "success";
@@ -272,6 +279,126 @@ export function ProductEditorForm({
           err instanceof Error ? err.message : "Upload thất bại, thử lại sau.",
       });
     } finally {
+      setUploadingSlot(null);
+      setUploadProgress(0);
+    }
+  };
+
+  const handleAutoConvertRaw = async (file: File) => {
+    if (!form.id) {
+      setFeedback({
+        type: "error",
+        message:
+          "Vui lòng bấm 'Lưu sản phẩm' tạo bản ghi trước khi chạy Auto-Convert từ .fbx / .obj / .zip.",
+      });
+      return;
+    }
+
+    setFeedback(null);
+    setUploadingSlot("raw-convert");
+    setUploadProgress(5);
+    try {
+      const presignRes = await fetch("/api/admin/upload/presign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fileName: file.name,
+          slug: form.slug || form.name || "product",
+          prefix: "raw",
+          sizeBytes: file.size,
+        }),
+      });
+      const presign = await presignRes.json();
+      if (!presignRes.ok) {
+        throw new Error(presign?.error || "Không thể khởi tạo upload file raw.");
+      }
+
+      await uploadWithProgress(
+        presign.uploadUrl,
+        file,
+        presign.headers || {},
+        setUploadProgress
+      );
+
+      const jobRes = await fetch("/api/admin/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: form.id,
+          sourceKey: presign.storageKey,
+          autoGround,
+        }),
+      });
+      const jobData = await jobRes.json();
+      if (!jobRes.ok) {
+        throw new Error(jobData?.error || "Không thể đẩy job vào hàng đợi.");
+      }
+
+      const jobId = jobData.job.id as string;
+      setConvertJob({ id: jobId, status: "QUEUED" });
+      setUploadingSlot(null);
+      setUploadProgress(0);
+
+      // Poll worker status every 2.5s (up to 90s)
+      const started = Date.now();
+      const poll = async () => {
+        if (Date.now() - started > 95_000) {
+          setConvertJob((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  status: "FAILED",
+                  errorLog:
+                    "Hết thời gian chờ worker. Hãy kiểm tra container `worker` (Blender) đang chạy.",
+                }
+              : null
+          );
+          return;
+        }
+        const pollRes = await fetch(`/api/admin/convert/${jobId}`);
+        const pollData = await pollRes.json();
+        if (!pollRes.ok || !pollData?.job) return;
+
+        const j = pollData.job;
+        const warnings = Array.isArray(j.diagnosticsJson?.warnings)
+          ? (j.diagnosticsJson.warnings as string[])
+          : [];
+
+        setConvertJob({
+          id: j.id,
+          status: j.status,
+          warnings,
+          errorLog: j.errorLog,
+        });
+
+        if (j.status === "DONE") {
+          if (j.outputGlbUrl) updateField("glbUrl", j.outputGlbUrl);
+          if (j.outputUsdzUrl) updateField("usdzUrl", j.outputUsdzUrl);
+          updateField("status", "DRAFT");
+          setFeedback({
+            type: "success",
+            message:
+              "Đã chuyển đổi xong sang .glb + .usdz (lưu ở Bản nháp). Vui lòng kiểm tra kỹ màu sắc, texture và tỷ lệ trên khung xem trước 3D trước khi bấm Xuất bản!",
+          });
+          router.refresh();
+          return;
+        }
+        if (j.status === "FAILED") {
+          setFeedback({
+            type: "error",
+            message: j.errorLog || "Chuyển đổi 3D thất bại.",
+          });
+          return;
+        }
+        setTimeout(poll, 2500);
+      };
+      setTimeout(poll, 2000);
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        message:
+          err instanceof Error ? err.message : "Lỗi upload file Auto-Convert.",
+      });
       setUploadingSlot(null);
       setUploadProgress(0);
     }
@@ -725,6 +852,93 @@ export function ProductEditorForm({
                 className="w-full rounded-[12px] border px-3 py-2 text-xs font-mono-code outline-none"
                 style={{ background: "var(--bg)", borderColor: "var(--line-2)" }}
               />
+            </div>
+
+            {/* Phase 3: Optional .fbx / .obj / .zip Auto-Convert via Blender Headless Worker */}
+            <div
+              className="rounded-[16px] border p-4 space-y-3"
+              style={{
+                background: "var(--surface-2)",
+                borderColor: "var(--line-2)",
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-extrabold uppercase">
+                    Import .fbx / .obj / .zip (Auto-Convert Blender)
+                  </div>
+                  <p className="text-[11.5px] mt-0.5" style={{ color: "var(--muted)" }}>
+                    Tự chuyển đổi sang .glb + .usdz qua container Blender Headless
+                    (luôn lưu Bản nháp để kiểm tra trước khi xuất bản).
+                  </p>
+                </div>
+                <label className="gv-btn-soft !py-1.5 !px-3 text-xs cursor-pointer shrink-0">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Chọn .fbx / .obj / .zip</span>
+                  <input
+                    type="file"
+                    accept=".fbx,.obj,.zip"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleAutoConvertRaw(f);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoGround}
+                  onChange={(e) => setAutoGround(e.target.checked)}
+                />
+                <span>
+                  Tự căn tâm X/Y &amp; đặt đáy chạm sàn (minZ = 0) cho AR
+                </span>
+              </label>
+
+              {convertJob && (
+                <div
+                  className="rounded-[12px] border p-3 text-xs space-y-1"
+                  style={{
+                    background: "var(--surface)",
+                    borderColor:
+                      convertJob.status === "FAILED"
+                        ? "var(--danger)"
+                        : convertJob.status === "DONE"
+                          ? "var(--warn)"
+                          : "var(--green)",
+                  }}
+                >
+                  <div className="flex items-center justify-between font-bold">
+                    <span>Trạng thái Auto-Convert:</span>
+                    <span className="font-mono-code uppercase">
+                      {convertJob.status}
+                    </span>
+                  </div>
+                  {convertJob.status === "DONE" && (
+                    <p style={{ color: "var(--warn)" }}>
+                      Đã chuyển tự động từ .fbx/.obj. Vui lòng xoay kiểm tra vật
+                      liệu, texture và kích thước AR ở khung 3D bên phải trước khi
+                      chuyển sang &ldquo;Đã xuất bản&rdquo;.
+                    </p>
+                  )}
+                  {convertJob.warnings && convertJob.warnings.length > 0 && (
+                    <ul className="list-disc pl-4 text-[11px]" style={{ color: "var(--warn)" }}>
+                      {convertJob.warnings.map((w, i) => (
+                        <li key={i}>{w}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {convertJob.errorLog && (
+                    <p className="text-[11px]" style={{ color: "var(--danger)" }}>
+                      {convertJob.errorLog}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

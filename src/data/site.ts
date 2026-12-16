@@ -154,9 +154,9 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Chào mừng bạn đến với điểm chạm 360 độ Chợ Nổi Cái Răng bình minh tại CANTHO GREEN EXPO 2027. Đây là di sản văn hóa phi vật thể quốc gia của thành phố Cần Thơ, nơi tái hiện trọn vẹn nhịp sống thương hồ với hàng trăm ghe bầu và cây bẹo treo đầy nông sản miệt vườn. Bạn có thể kéo xoay khung hình 360 độ phía trên hoặc chọn các sản phẩm 3D di sản ngay bên dưới.",
     relatedProductSlugs: [
-      "mo-hinh-ghe-cho-noi-cai-rang",
-      "bo-qua-tang-ocop-nong-san-xanh",
-      "den-tre-dan-sinh-thai-tay-do",
+      "den-bao-thuong-ho-cai-rang",
+      "tach-tra-su-miet-vuon-tay-do",
+      "tuong-rong-ngoc-my-nghe-cuu-long",
     ],
   },
   {
@@ -217,9 +217,9 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Chào mừng bạn tham quan Nhà Triển lãm Xanh Tây Đô tại quận Ninh Kiều, thành phố Cần Thơ. Công trình mang cảm hứng cánh sen và mái ghe sông nước với kết cấu tre đan sinh thái thông gió tự nhiên. Mời bạn xoay tự do góc nhìn 360 độ để khám phá không gian kiến trúc xanh và các sản phẩm trưng bày 3D nổi bật.",
     relatedProductSlugs: [
-      "den-tre-dan-sinh-thai-tay-do",
-      "binh-gom-hoa-tiet-song-hau",
-      "mo-hinh-ghe-cho-noi-cai-rang",
+      "tuong-rong-ngoc-my-nghe-cuu-long",
+      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
+      "den-bao-thuong-ho-cai-rang",
     ],
   },
   {
@@ -280,9 +280,9 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Bạn đang khám phá Miệt vườn sinh thái Phong Điền — vành đai xanh nông nghiệp hữu cơ của thành phố Cần Thơ. Tại đây, các hợp tác xã áp dụng quy trình canh tác sạch, chế biến sâu trà mãng cầu, mật ong hoa nhãn và gắn mã truy xuất nguồn gốc minh bạch. Hãy xoay khung hình 360 độ để cảm nhận không gian miệt vườn xanh mát.",
     relatedProductSlugs: [
-      "bo-qua-tang-ocop-nong-san-xanh",
-      "den-tre-dan-sinh-thai-tay-do",
-      "binh-gom-hoa-tiet-song-hau",
+      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
+      "tach-tra-su-miet-vuon-tay-do",
+      "den-bao-thuong-ho-cai-rang",
     ],
   },
   {
@@ -343,9 +343,9 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Chào mừng bạn đến với Không gian Làng nghề và sản phẩm OCOP tại quận Bình Thủy, thành phố Cần Thơ. Đây là nơi quy tụ tinh hoa nghề đan tre sinh thái và gốm mỹ nghệ phù sa sông Hậu. Mời bạn khám phá không gian trưng bày 360 độ và chọn xem các tác phẩm 3D, AR ngay phía dưới.",
     relatedProductSlugs: [
-      "binh-gom-hoa-tiet-song-hau",
-      "den-tre-dan-sinh-thai-tay-do",
-      "mo-hinh-ghe-cho-noi-cai-rang",
+      "tach-tra-su-miet-vuon-tay-do",
+      "tuong-rong-ngoc-my-nghe-cuu-long",
+      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
     ],
   },
 ];

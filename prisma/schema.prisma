@@ -32,6 +32,13 @@ enum TourSourceType {
   ZIP_PACKAGE
 }
 
+enum ConversionStatus {
+  QUEUED
+  PROCESSING
+  DONE
+  FAILED
+}
+
 model Product {
   id                String             @id @default(cuid())
   slug              String             @unique
@@ -62,6 +69,7 @@ model Product {
   updatedAt         DateTime           @updatedAt
 
   tourLinks         TourSceneProduct[]
+  conversionJobs    ConversionJob[]
 
   @@index([status, sortOrder])
   @@index([category])
@@ -150,4 +158,26 @@ model AuditLog {
   adminUser   AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
 
   @@index([createdAt])
+}
+
+model ConversionJob {
+  id              String           @id @default(cuid())
+  productId       String
+  sourceKey       String
+  sourceExt       String           // "fbx" | "obj" | "zip"
+  autoGround      Boolean          @default(true)
+  status          ConversionStatus @default(QUEUED)
+  outputGlbUrl    String?
+  outputUsdzUrl   String?
+  diagnosticsJson Json?
+  errorLog        String?          @db.Text
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  product         Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([productId])
 }

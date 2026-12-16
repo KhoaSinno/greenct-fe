@@ -75,7 +75,7 @@ export function sanitizeSlug(raw: string): string {
 }
 
 export function buildStorageKey(params: {
-  folder: "models" | "images" | "audio" | "tours";
+  folder: "models" | "images" | "audio" | "tours" | "raw";
   slug: string;
   fileName: string;
   prefix?: string;

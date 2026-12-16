@@ -27,12 +27,46 @@ async function hasValidAdminCookie(request: NextRequest): Promise<boolean> {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get("host") || "").split(":")[0].toLowerCase();
+  const adminHostname = (process.env.ADMIN_HOSTNAME || "").trim().toLowerCase();
 
-  // Allow login page and auth login/logout endpoints
+  // Optional production subdomain isolation (e.g., ADMIN_HOSTNAME=admin.canthoexpo.vn)
+  if (adminHostname) {
+    const isAdminHost = host === adminHostname;
+
+    // On public domain, hide /admin* completely with 404
+    if (!isAdminHost && pathname.startsWith("/admin")) {
+      return new NextResponse("Not Found", { status: 404 });
+    }
+
+    // On admin subdomain, rewrite root "/" or non-prefixed paths cleanly to /admin/*
+    if (
+      isAdminHost &&
+      !pathname.startsWith("/admin") &&
+      !pathname.startsWith("/api/") &&
+      !pathname.startsWith("/_next/") &&
+      !pathname.includes(".")
+    ) {
+      const targetPath = pathname === "/" ? "/admin" : `/admin${pathname}`;
+      const rewriteUrl = new URL(targetPath, request.url);
+      rewriteUrl.search = request.nextUrl.search;
+      return NextResponse.rewrite(rewriteUrl);
+    }
+  }
+
+  // Only enforce admin auth on /admin/* and /api/admin/*
+  const isAdminRoute =
+    pathname.startsWith("/admin") || pathname.startsWith("/api/admin");
+  if (!isAdminRoute) {
+    return NextResponse.next();
+  }
+
+  // Allow login page and auth login/logout/me endpoints
   if (
     pathname === "/admin/login" ||
     pathname === "/api/admin/auth/login" ||
-    pathname === "/api/admin/auth/logout"
+    pathname === "/api/admin/auth/logout" ||
+    pathname === "/api/admin/auth/me"
   ) {
     return NextResponse.next();
   }
@@ -56,5 +90,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|webp|svg|ico|woff2|glb|usdz|mp3)$).*)",
+  ],
 };

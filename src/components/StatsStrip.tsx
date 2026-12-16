@@ -15,7 +15,7 @@ export function StatsStrip() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="gv-ey">Cần Thơ Xanh Bằng Số</span>
             <span className="text-sm font-bold" style={{ color: "var(--ink)" }}>
-              Nền tảng trưng bày số chuẩn Web · Android · iOS
+              Nền tảng trưng bày số
             </span>
           </div>
           <span
@@ -92,7 +92,8 @@ export function StatsStrip() {
                         className="w-1.5 rounded-t-full"
                         style={{
                           height: `${h}%`,
-                          background: idx % 2 === 0 ? "var(--green)" : "var(--cta)",
+                          background:
+                            idx % 2 === 0 ? "var(--green)" : "var(--cta)",
                         }}
                       />
                     ))}

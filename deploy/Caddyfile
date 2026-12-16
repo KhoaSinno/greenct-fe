@@ -1,0 +1,36 @@
+# Automatic HTTPS + HTTP/3 Reverse Proxy for CANTHO GREEN EXPO 2027
+# Set DOMAIN and ADMIN_HOSTNAME in .env before starting docker-compose.prod.yml
+
+{$DOMAIN:canthoexpo.vn} {
+    encode zstd gzip
+
+    header {
+        Permissions-Policy "camera=(self), microphone=(self), xr-spatial-tracking=(self), gyroscope=(self), accelerometer=(self)"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    # Allow large uploads (.glb / .usdz / 360 .zip)
+    request_body {
+        max_size 300MB
+    }
+
+    reverse_proxy web:3000
+}
+
+{$ADMIN_HOSTNAME:admin.canthoexpo.vn} {
+    encode zstd gzip
+
+    header {
+        Permissions-Policy "camera=(self), microphone=(self), xr-spatial-tracking=(self), gyroscope=(self), accelerometer=(self)"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    request_body {
+        max_size 300MB
+    }
+
+    reverse_proxy web:3000
+}

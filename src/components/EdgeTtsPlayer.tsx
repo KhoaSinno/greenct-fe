@@ -65,6 +65,23 @@ export function EdgeTtsPlayer({
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "vi-VN";
     utterance.rate = 0.98;
+
+    // Match requested HoaiMy (Female) vs NamMinh (Male) in browser voices if available
+    const voices = window.speechSynthesis.getVoices();
+    const viVoices = voices.filter((v) =>
+      v.lang.toLowerCase().startsWith("vi")
+    );
+    const wantFemale = voice === "vi-VN-HoaiMyNeural";
+    const preferred =
+      viVoices.find((v) =>
+        wantFemale
+          ? /hoaimy|female|linh|lan|mai/i.test(v.name)
+          : /namminh|male|an\b/i.test(v.name)
+      ) || viVoices[0];
+    if (preferred) {
+      utterance.voice = preferred;
+    }
+
     utterance.onend = () => setStatus("idle");
     utterance.onerror = () => setStatus("idle");
     setEngineUsed("browser");
