@@ -22,21 +22,31 @@ import {
   X,
 } from "lucide-react";
 import {
-  getAdjacentTourScenes,
   SITE_CONFIG,
+  TOUR_360_SCENES,
   type TourHotspotStep,
   type TourScene,
 } from "@/data/site";
-import { PRODUCTS } from "@/data/products";
+import { PRODUCTS, type ProductItem } from "@/data/products";
 import { EdgeTtsPlayer } from "./EdgeTtsPlayer";
 import { QrCodeCard } from "./QrCodeCard";
 
 interface Tour360DetailViewProps {
   scene: TourScene;
+  allScenes?: TourScene[];
+  allProducts?: ProductItem[];
 }
 
-export function Tour360DetailView({ scene }: Tour360DetailViewProps) {
-  const { prev, next } = getAdjacentTourScenes(scene.id);
+export function Tour360DetailView({
+  scene,
+  allScenes = TOUR_360_SCENES,
+  allProducts = PRODUCTS,
+}: Tour360DetailViewProps) {
+  const list = allScenes.length > 0 ? allScenes : TOUR_360_SCENES;
+  const idx = list.findIndex((s) => s.id === scene.id);
+  const safeIdx = idx === -1 ? 0 : idx;
+  const prev = list[(safeIdx - 1 + list.length) % list.length];
+  const next = list[(safeIdx + 1) % list.length];
   const [activeStep, setActiveStep] = useState<TourHotspotStep | null>(null);
   const [iframeUrl, setIframeUrl] = useState<string>(
     scene.tourUrl || SITE_CONFIG.defaultTour360Url
@@ -47,7 +57,7 @@ export function Tour360DetailView({ scene }: Tour360DetailViewProps) {
   const [storyExpanded, setStoryExpanded] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  const relatedProducts = PRODUCTS.filter((p) =>
+  const relatedProducts = allProducts.filter((p) =>
     scene.relatedProductSlugs.includes(p.slug)
   );
 
@@ -382,7 +392,11 @@ export function Tour360DetailView({ scene }: Tour360DetailViewProps) {
             </header>
 
             {/* Edge TTS Narration Player for this 360° Scene */}
-            <EdgeTtsPlayer text={scene.ttsScript} productName={scene.title} />
+            <EdgeTtsPlayer
+              text={scene.ttsScript}
+              productName={scene.title}
+              cachedAudioUrl={scene.ttsAudioUrl}
+            />
 
             {/* GIỚI THIỆU (.sec) */}
             <section

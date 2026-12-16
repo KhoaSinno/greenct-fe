@@ -132,6 +132,10 @@ export async function POST(req: NextRequest) {
             : {},
         ttsScript:
           typeof body?.ttsScript === "string" ? body.ttsScript.trim() : "",
+        ttsAudioUrl:
+          typeof body?.ttsAudioUrl === "string" && body.ttsAudioUrl.trim()
+            ? body.ttsAudioUrl.trim()
+            : null,
         status: body?.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
         sortOrder: Number.isFinite(Number(body?.sortOrder))
           ? Number(body.sortOrder)

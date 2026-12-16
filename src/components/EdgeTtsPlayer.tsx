@@ -6,6 +6,7 @@ import { Loader2, Pause, Play, Square, Volume2 } from "lucide-react";
 interface EdgeTtsPlayerProps {
   text: string;
   productName: string;
+  cachedAudioUrl?: string | null;
 }
 
 type VoiceId = "vi-VN-HoaiMyNeural" | "vi-VN-NamMinhNeural";
@@ -15,7 +16,11 @@ const VOICES: { id: VoiceId; label: string }[] = [
   { id: "vi-VN-NamMinhNeural", label: "Nam Minh (Nam)" },
 ];
 
-export function EdgeTtsPlayer({ text, productName }: EdgeTtsPlayerProps) {
+export function EdgeTtsPlayer({
+  text,
+  productName,
+  cachedAudioUrl,
+}: EdgeTtsPlayerProps) {
   const [voice, setVoice] = useState<VoiceId>("vi-VN-HoaiMyNeural");
   const [status, setStatus] = useState<"idle" | "loading" | "playing" | "paused">("idle");
   const [engineUsed, setEngineUsed] = useState<"edge" | "browser">("edge");
@@ -92,7 +97,26 @@ export function EdgeTtsPlayer({ text, productName }: EdgeTtsPlayerProps) {
       return;
     }
 
-    // Start fresh playback via Edge TTS API
+    // 1. If a pre-generated / uploaded MP3 is cached for default voice, play directly from CDN/Storage
+    if (cachedAudioUrl && voice === "vi-VN-HoaiMyNeural") {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      const audio = new Audio(cachedAudioUrl);
+      audioRef.current = audio;
+      audio.onended = () => setStatus("idle");
+      audio.onerror = () => fallbackBrowserTts();
+      try {
+        setEngineUsed("edge");
+        await audio.play();
+        setStatus("playing");
+        return;
+      } catch {
+        // Fall through to live API
+      }
+    }
+
+    // 2. Start fresh playback via Edge TTS API
     const cacheKey = `${voice}::${text}`;
     let audioUrl = cacheRef.current[cacheKey];
 

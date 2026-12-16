@@ -34,6 +34,7 @@ export interface TourScene {
   steps: TourHotspotStep[];
   metrics: TourMetric[];
   ttsScript: string;
+  ttsAudioUrl?: string;
   relatedProductSlugs: string[];
 }
 

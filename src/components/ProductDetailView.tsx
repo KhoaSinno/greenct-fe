@@ -225,7 +225,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </p>
 
           {/* Edge TTS Audio Narration Box */}
-          <EdgeTtsPlayer text={product.ttsScript} productName={product.name} />
+          <EdgeTtsPlayer
+            text={product.ttsScript}
+            productName={product.name}
+            cachedAudioUrl={product.ttsAudioUrl}
+          />
 
           {/* Secondary Action Buttons */}
           <div className="flex flex-wrap items-center gap-2.5">

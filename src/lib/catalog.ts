@@ -27,6 +27,7 @@ function mapDbProductToItem(row: {
   summary: string;
   story: string;
   ttsScript: string;
+  ttsAudioUrl: string | null;
   producer: string;
   moq: string;
   certification: string;
@@ -61,6 +62,7 @@ function mapDbProductToItem(row: {
     summary: row.summary,
     story: row.story,
     ttsScript: row.ttsScript,
+    ttsAudioUrl: row.ttsAudioUrl ?? undefined,
     producer: row.producer,
     moq: row.moq,
     certification: row.certification,
@@ -150,6 +152,7 @@ export async function getPublishedTourScenes(): Promise<TourScene[]> {
         ? (row.metrics as unknown as TourMetric[])
         : [],
       ttsScript: row.ttsScript,
+      ttsAudioUrl: row.ttsAudioUrl ?? undefined,
       relatedProductSlugs: row.productLinks.map((l) => l.product.slug),
     }));
   } catch {

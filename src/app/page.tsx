@@ -5,10 +5,13 @@ import { Tour360Section } from "@/components/Tour360Section";
 import { ProductsSection } from "@/components/ProductsSection";
 import { Footer } from "@/components/Footer";
 import { AdminQuickEditBar } from "@/components/AdminQuickEditBar";
-import { getPublishedProducts } from "@/lib/catalog";
+import { getPublishedProducts, getPublishedTourScenes } from "@/lib/catalog";
 
 export default async function HomePage() {
-  const products = await getPublishedProducts();
+  const [products, scenes] = await Promise.all([
+    getPublishedProducts(),
+    getPublishedTourScenes(),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -16,11 +19,11 @@ export default async function HomePage() {
       <main className="flex-1">
         <HeroBanner />
         <StatsStrip />
-        <Tour360Section />
+        <Tour360Section scenes={scenes} />
         <ProductsSection products={products} />
       </main>
       <Footer />
-      <AdminQuickEditBar editHref="/admin/products" editLabel="Quản lý sản phẩm 3D" />
+      <AdminQuickEditBar editHref="/admin" editLabel="Vào trang Quản trị" />
     </div>
   );
 }

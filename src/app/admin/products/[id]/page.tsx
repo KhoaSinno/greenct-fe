@@ -49,6 +49,7 @@ export default async function EditProductPage({ params }: PageProps) {
     usdzUrl: row.usdzUrl ?? "",
     glbMeta: (row.glbMeta ?? {}) as AdminProductFormData["glbMeta"],
     ttsScript: row.ttsScript,
+    ttsAudioUrl: row.ttsAudioUrl ?? "",
     status: row.status === "DRAFT" ? "DRAFT" : "PUBLISHED",
     sortOrder: row.sortOrder,
   };

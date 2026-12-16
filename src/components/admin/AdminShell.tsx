@@ -19,20 +19,8 @@ interface AdminShellProps {
 const NAV_ITEMS = [
   { href: "/admin", label: "Tổng quan", icon: LayoutDashboard, exact: true },
   { href: "/admin/products", label: "Sản phẩm 3D & AR", icon: Box, exact: false },
-  {
-    href: "#phase2-tours",
-    label: "Tour 360°",
-    icon: Compass,
-    exact: false,
-    soon: "Phase 2",
-  },
-  {
-    href: "#phase2-media",
-    label: "Thư viện Media",
-    icon: FolderOpen,
-    exact: false,
-    soon: "Phase 2",
-  },
+  { href: "/admin/tours", label: "Tour 360°", icon: Compass, exact: false },
+  { href: "/admin/media", label: "Thư viện Media", icon: FolderOpen, exact: false },
 ];
 
 export function AdminShell({ children, adminEmail }: AdminShellProps) {
@@ -77,7 +65,7 @@ export function AdminShell({ children, adminEmail }: AdminShellProps) {
                 className="font-cond text-[11px] font-bold uppercase tracking-wider"
                 style={{ color: "var(--green)" }}
               >
-                Admin CMS · Phase 1
+                Admin CMS · Phase 2
               </div>
             </div>
           </Link>
@@ -88,32 +76,7 @@ export function AdminShell({ children, adminEmail }: AdminShellProps) {
               const Icon = item.icon;
               const isActive = item.exact
                 ? pathname === item.href
-                : !item.soon && pathname.startsWith(item.href);
-
-              if (item.soon) {
-                return (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between gap-2 rounded-[12px] px-3 py-2.5 text-sm font-semibold opacity-55 cursor-not-allowed shrink-0"
-                    style={{ color: "var(--muted)" }}
-                    title="Sẽ triển khai ở Phase 2"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4" />
-                      <span>{item.label}</span>
-                    </span>
-                    <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                      style={{
-                        background: "var(--surface-2)",
-                        color: "var(--muted)",
-                      }}
-                    >
-                      {item.soon}
-                    </span>
-                  </div>
-                );
-              }
+                : pathname.startsWith(item.href);
 
               return (
                 <Link

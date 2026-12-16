@@ -195,7 +195,9 @@ export default async function AdminDashboardPage() {
               {tourTotal}
             </div>
             <div className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-              CRUD Tour 360° sẵn sàng ở Phase 2
+              <Link href="/admin/tours" className="font-bold hover:underline" style={{ color: "var(--green)" }}>
+                Quản lý Tour 360° (ZIP / URL) →
+              </Link>
             </div>
           </div>
 

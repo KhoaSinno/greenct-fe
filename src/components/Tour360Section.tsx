@@ -13,8 +13,15 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG, TOUR_360_SCENES, type TourScene } from "@/data/site";
 
-export function Tour360Section() {
-  const [activeScene, setActiveScene] = useState<TourScene>(TOUR_360_SCENES[0]);
+interface Tour360SectionProps {
+  scenes?: TourScene[];
+}
+
+export function Tour360Section({
+  scenes = TOUR_360_SCENES,
+}: Tour360SectionProps) {
+  const safeScenes = scenes.length > 0 ? scenes : TOUR_360_SCENES;
+  const [activeScene, setActiveScene] = useState<TourScene>(safeScenes[0]);
   const [iframeKey, setIframeKey] = useState(0);
   const viewerWrapRef = useRef<HTMLDivElement>(null);
 
@@ -87,7 +94,7 @@ export function Tour360Section() {
 
         {/* Quick Scene Switcher Pills above embedded preview */}
         <div className="mb-3.5 flex flex-wrap items-center gap-2">
-          {TOUR_360_SCENES.map((scene) => {
+          {safeScenes.map((scene) => {
             const active = scene.id === activeScene.id;
             return (
               <button
@@ -204,7 +211,7 @@ export function Tour360Section() {
 
         {/* Scene Cards Rail (.mrail) — Clicking opens full 360° detail page cloned from greenvn/#m-01 */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {TOUR_360_SCENES.map((scene) => (
+          {safeScenes.map((scene) => (
             <Link
               key={scene.id}
               href={`/trai-nghiem-360/${scene.id}`}

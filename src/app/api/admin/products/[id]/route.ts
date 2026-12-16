@@ -92,6 +92,13 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     ) {
       replacedUrls.push(existing.posterUrl);
     }
+    if (
+      typeof body?.ttsAudioUrl === "string" &&
+      body.ttsAudioUrl !== (existing.ttsAudioUrl ?? "") &&
+      existing.ttsAudioUrl
+    ) {
+      replacedUrls.push(existing.ttsAudioUrl);
+    }
 
     const updated = await prisma.$transaction(async (tx) => {
       const row = await tx.product.update({
@@ -169,6 +176,10 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
             typeof body?.ttsScript === "string"
               ? body.ttsScript.trim()
               : existing.ttsScript,
+          ttsAudioUrl:
+            typeof body?.ttsAudioUrl === "string"
+              ? body.ttsAudioUrl.trim() || null
+              : existing.ttsAudioUrl,
           status:
             body?.status === "DRAFT" || body?.status === "PUBLISHED"
               ? body.status

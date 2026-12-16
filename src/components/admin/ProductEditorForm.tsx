@@ -11,6 +11,7 @@ import {
   Plus,
   Save,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Upload,
   Volume2,
@@ -52,6 +53,7 @@ export interface AdminProductFormData {
     hasDraco?: boolean;
   };
   ttsScript: string;
+  ttsAudioUrl?: string;
   status: "DRAFT" | "PUBLISHED";
   sortOrder: number;
 }
@@ -79,6 +81,7 @@ const DEFAULT_FORM: AdminProductFormData = {
   usdzUrl: "",
   glbMeta: {},
   ttsScript: "",
+  ttsAudioUrl: "",
   status: "PUBLISHED",
   sortOrder: 0,
 };
@@ -145,6 +148,7 @@ export function ProductEditorForm({
 
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const [generatingTts, setGeneratingTts] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "error" | "success";
@@ -160,7 +164,7 @@ export function ProductEditorForm({
 
   const handleUploadAsset = async (
     file: File,
-    slot: "glb" | "glbMobile" | "usdz" | "poster"
+    slot: "glb" | "glbMobile" | "usdz" | "poster" | "audio"
   ) => {
     setFeedback(null);
 
@@ -219,7 +223,9 @@ export function ProductEditorForm({
                 ? "mobile"
                 : slot === "usdz"
                   ? "ios"
-                  : "poster",
+                  : slot === "audio"
+                    ? "voice"
+                    : "poster",
           sizeBytes: file.size,
         }),
       });
@@ -235,10 +241,25 @@ export function ProductEditorForm({
         setUploadProgress
       );
 
+      // Register R2 presigned uploads into MediaAsset table
+      if (presign.driver === "r2") {
+        await fetch("/api/admin/media/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            storageKey: presign.storageKey,
+            publicUrl: presign.publicUrl,
+            mimeType: presign.headers?.["Content-Type"] || file.type,
+            sizeBytes: file.size,
+          }),
+        }).catch(() => {});
+      }
+
       if (slot === "glb") updateField("glbUrl", presign.publicUrl);
       if (slot === "glbMobile") updateField("glbMobileUrl", presign.publicUrl);
       if (slot === "usdz") updateField("usdzUrl", presign.publicUrl);
       if (slot === "poster") updateField("posterUrl", presign.publicUrl);
+      if (slot === "audio") updateField("ttsAudioUrl", presign.publicUrl);
 
       setFeedback({
         type: "success",
@@ -875,7 +896,88 @@ export function ProductEditorForm({
             <EdgeTtsPlayer
               text={form.ttsScript}
               productName={form.name || "Sản phẩm"}
+              cachedAudioUrl={form.ttsAudioUrl || null}
             />
+          )}
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <button
+              type="button"
+              disabled={generatingTts || !form.ttsScript.trim()}
+              onClick={async () => {
+                setFeedback(null);
+                setGeneratingTts(true);
+                try {
+                  const res = await fetch("/api/admin/tts/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      entityType: "product",
+                      entityId: form.id || "",
+                      slug: form.slug || form.name || "product",
+                      text: form.ttsScript,
+                      voice: "vi-VN-HoaiMyNeural",
+                    }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data?.error || "Sinh Edge TTS thất bại.");
+                  updateField("ttsAudioUrl", data.ttsAudioUrl);
+                  setFeedback({
+                    type: "success",
+                    message: `Đã lưu MP3 Edge TTS: ${data.ttsAudioUrl}`,
+                  });
+                } catch (err) {
+                  setFeedback({
+                    type: "error",
+                    message:
+                      err instanceof Error ? err.message : "Không thể sinh Edge TTS.",
+                  });
+                } finally {
+                  setGeneratingTts(false);
+                }
+              }}
+              className="gv-btn-pri text-xs !py-2.5 disabled:opacity-60"
+            >
+              {generatingTts ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Đang sinh MP3...</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  <span>Sinh &amp; Cache MP3 (Edge TTS)</span>
+                </>
+              )}
+            </button>
+
+            <label className="gv-btn-soft text-xs !py-2.5 cursor-pointer">
+              <Upload className="h-4 w-4" />
+              <span>
+                {uploadingSlot === "audio"
+                  ? "Đang tải .mp3..."
+                  : "Hoặc tải file .mp3 thu âm sẵn"}
+              </span>
+              <input
+                type="file"
+                accept=".mp3"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handleUploadAsset(f, "audio");
+                  e.target.value = "";
+                }}
+              />
+            </label>
+          </div>
+
+          {form.ttsAudioUrl && (
+            <div
+              className="rounded-[10px] px-3 py-2 text-xs font-mono-code truncate"
+              style={{ background: "var(--surface-2)", color: "var(--green-ink)" }}
+            >
+              MP3 đã gắn: {form.ttsAudioUrl}
+            </div>
           )}
         </div>
       )}

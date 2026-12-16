@@ -14,6 +14,8 @@ export interface ProductItem {
   story: string;
   /** Nội dung chuẩn để đọc bằng Edge TTS (tiếng Việt tự nhiên) */
   ttsScript: string;
+  /** File .mp3 thuyết minh đã cache sẵn trên Storage/CDN (nếu có) */
+  ttsAudioUrl?: string;
   producer: string;
   moq: string;
   certification: string;
