@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum MediaKind {
+  GLB_DESKTOP
+  GLB_MOBILE
+  USDZ
+  IMAGE
+  TOUR_ZIP
+  TTS_AUDIO
+  RAW_3D
+}
+
+enum MediaStatus {
+  ACTIVE
+  ORPHAN
+}
+
+enum TourSourceType {
+  EXTERNAL_URL
+  ZIP_PACKAGE
+}
+
+model Product {
+  id                String             @id @default(cuid())
+  slug              String             @unique
+  name              String
+  category          String             // "craft" | "agri" | "heritage" | "eco"
+  categoryLabel     String
+  categoryColor     String             @default("var(--forest)")
+  origin            String
+  verified          Boolean            @default(true)
+  verifiedLabel     String             @default("Đã xác minh")
+  summary           String
+  story             String             @db.Text
+  producer          String             @default("")
+  moq               String             @default("")
+  certification     String             @default("")
+  traceabilityCode  String             @default("")
+  traceabilitySteps Json               @default("[]")
+  posterUrl         String
+  glbUrl            String
+  glbMobileUrl      String?
+  usdzUrl           String?
+  glbMeta           Json               @default("{}")
+  ttsScript         String             @db.Text
+  ttsAudioUrl       String?
+  status            PublishStatus      @default(PUBLISHED)
+  sortOrder         Int                @default(0)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  tourLinks         TourSceneProduct[]
+
+  @@index([status, sortOrder])
+  @@index([category])
+}
+
+model TourScene {
+  id                String             @id @default(cuid())
+  slug              String             @unique
+  number            String
+  title             String
+  tagline           String
+  location          String
+  zone              String
+  zoneColor         String             @default("var(--forest)")
+  thumbnailUrl      String
+  tourSourceType    TourSourceType     @default(EXTERNAL_URL)
+  tourEntryUrl      String
+  tourStoragePrefix String?
+  description       String
+  intro             String             @db.Text
+  storyLead         String             @db.Text
+  storyBlocks       Json               @default("[]")
+  steps             Json               @default("[]")
+  metrics           Json               @default("[]")
+  ttsScript         String             @db.Text
+  ttsAudioUrl       String?
+  status            PublishStatus      @default(PUBLISHED)
+  sortOrder         Int                @default(0)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  productLinks      TourSceneProduct[]
+
+  @@index([status, sortOrder])
+}
+
+model TourSceneProduct {
+  tourSceneId String
+  productId   String
+  sortOrder   Int       @default(0)
+
+  tourScene   TourScene @relation(fields: [tourSceneId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([tourSceneId, productId])
+}
+
+model MediaAsset {
+  id         String      @id @default(cuid())
+  storageKey String      @unique
+  publicUrl  String
+  kind       MediaKind
+  mimeType   String
+  sizeBytes  BigInt
+  sha256     String?
+  status     MediaStatus @default(ACTIVE)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([kind])
+}
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  role         String     @default("ADMIN")
+  isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id          String     @id @default(cuid())
+  adminUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  detail      Json?
+  createdAt   DateTime   @default(now())
+
+  adminUser   AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}

@@ -3,21 +3,24 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductDetailView } from "@/components/ProductDetailView";
-import { getProductBySlug, PRODUCTS } from "@/data/products";
+import { AdminQuickEditBar } from "@/components/AdminQuickEditBar";
+import { PRODUCTS } from "@/data/products";
+import { getPublishedProductBySlug, getPublishedProducts } from "@/lib/catalog";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  const products = await getPublishedProducts().catch(() => PRODUCTS);
+  return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getPublishedProductBySlug(slug);
   if (!product) {
     return { title: "Không tìm thấy sản phẩm — CANTHO GREEN EXPO 2027" };
   }
@@ -29,7 +32,7 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getPublishedProductBySlug(slug);
 
   if (!product) {
     notFound();
@@ -40,6 +43,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       <Header />
       <ProductDetailView product={product} />
       <Footer />
+      <AdminQuickEditBar editHref="/admin/products" editLabel="Sửa sản phẩm này" />
     </div>
   );
 }

@@ -19,7 +19,11 @@ import {
 } from "@/data/products";
 import { ModelViewerModal } from "./ModelViewerModal";
 
-export function ProductsSection() {
+interface ProductsSectionProps {
+  products?: ProductItem[];
+}
+
+export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductCategory>("all");
   const [query, setQuery] = useState("");
@@ -31,7 +35,7 @@ export function ProductsSection() {
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       const matchCat =
         selectedCategory === "all" || p.category === selectedCategory;
       const matchQuery =
@@ -42,7 +46,7 @@ export function ProductsSection() {
         p.summary.toLowerCase().includes(q);
       return matchCat && matchQuery;
     });
-  }, [selectedCategory, query]);
+  }, [products, selectedCategory, query]);
 
   const toggleSave = (slug: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -78,7 +82,7 @@ export function ProductsSection() {
           className="text-xs font-bold uppercase tracking-wider font-cond"
           style={{ color: "var(--muted)" }}
         >
-          Hiển thị {filteredProducts.length} / {PRODUCTS.length} sản phẩm 3D
+          Hiển thị {filteredProducts.length} / {products.length} sản phẩm 3D
         </div>
       </div>
 
