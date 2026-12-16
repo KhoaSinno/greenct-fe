@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -56,6 +56,22 @@ export function Tour360DetailView({
   const [visited, setVisited] = useState(false);
   const [storyExpanded, setStoryExpanded] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Sync when user clicks a hotspot node directly inside the 360° panorama
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "CTGE_HOTSPOT_CLICK") {
+        const matched = scene.steps.find(
+          (s) =>
+            s.index === event.data.index || s.nodeHash === event.data.nodeHash
+        );
+        if (matched) setActiveStep(matched);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [scene.steps]);
 
   const relatedProducts = allProducts.filter((p) =>
     scene.relatedProductSlugs.includes(p.slug)
@@ -73,10 +89,22 @@ export function Tour360DetailView({
 
   const handleSelectHotspot = (step: TourHotspotStep) => {
     setActiveStep(step);
-    const baseUrl = (scene.tourUrl || SITE_CONFIG.defaultTour360Url).split(
-      "#"
-    )[0];
-    setIframeUrl(`${baseUrl}${step.nodeHash}`);
+    const rawTourUrl = scene.tourUrl || SITE_CONFIG.defaultTour360Url;
+    const isExternalUrl = /^https?:\/\//i.test(rawTourUrl);
+
+    if (/^https?:\/\//i.test(step.nodeHash)) {
+      setIframeUrl(step.nodeHash);
+    } else if (!isExternalUrl && step.nodeHash) {
+      const baseUrl = rawTourUrl.split("#")[0];
+      const nextUrl = `${baseUrl}${step.nodeHash}`;
+      if (iframeRef.current?.contentWindow) {
+        iframeRef.current.contentWindow.postMessage(
+          { type: "CTGE_LOOK_AT", nodeHash: step.nodeHash },
+          "*"
+        );
+      }
+      setIframeUrl(nextUrl);
+    }
     stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -92,7 +120,8 @@ export function Tour360DetailView({
       >
         {/* Real 360° Interactive Iframe (Pano2VR / krpano / local public/tour360/) */}
         <iframe
-          key={`${scene.id}-${iframeUrl}-${iframeKey}`}
+          ref={iframeRef}
+          key={`${scene.id}-${iframeKey}`}
           src={iframeUrl}
           title={`Tour 360° — ${scene.title}`}
           className="h-full w-full border-0"

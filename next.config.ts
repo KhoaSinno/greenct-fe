@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value:
-              "camera=(self), microphone=(self), xr-spatial-tracking=(self), gyroscope=(self), accelerometer=(self)",
+              "camera=(self), microphone=(self), xr-spatial-tracking=*, gyroscope=*, accelerometer=*",
           },
         ],
       },

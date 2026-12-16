@@ -185,8 +185,8 @@ export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
                     alt={product.name}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  {/* Subtle top/bottom vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/45 pointer-events-none" />
+                  {/* Subtle studio vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/15 pointer-events-none" />
 
                   {/* Top-left category pill (.zt) */}
                   <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#edf4e4]/95 px-2.5 py-1 text-[11px] font-bold text-[#173a27] backdrop-blur-sm">

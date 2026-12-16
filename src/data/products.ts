@@ -12,7 +12,7 @@ export interface ProductItem {
   image: string;
   summary: string;
   story: string;
-  /** Nội dung chuẩn để đọc bằng Edge TTS (tiếng Việt tự nhiên) */
+  /** Nội dung chuẩn để đọc bằng TTS tiếng Việt */
   ttsScript: string;
   /** File .mp3 thuyết minh đã cache sẵn trên Storage/CDN (nếu có) */
   ttsAudioUrl?: string;
@@ -21,11 +21,6 @@ export interface ProductItem {
   certification: string;
   traceabilityCode: string;
   traceabilitySteps: { step: string; detail: string }[];
-  /**
-   * HƯỚNG DẪN THAY FILE 3D / AR THẬT:
-   * - Copy file `.glb` (Web + Android AR) và `.usdz` (iOS Quick Look AR) vào `public/models/` hoặc upload qua `/admin/products`
-   * - Nếu để trống `usdz`, `<model-viewer>` tự động xuất đúng file `.glb` sang `.usdz` trên iOS Quick Look để đảm bảo 100% khớp giữa Web, Android và iPhone.
-   */
   glb: string;
   glbMobile?: string;
   usdz?: string;
@@ -41,113 +36,120 @@ export const PRODUCT_CATEGORIES: {
   label: string;
   dotColor?: string;
 }[] = [
-  { id: "all", label: "Tất cả sản phẩm" },
-  { id: "craft", label: "Thủ công mỹ nghệ", dotColor: "var(--craft)" },
-  { id: "heritage", label: "Mô hình Di sản", dotColor: "var(--agri)" },
-  { id: "eco", label: "Kiến trúc & Nội thất xanh", dotColor: "var(--forest)" },
-  { id: "agri", label: "Nông sản & OCOP", dotColor: "var(--orn)" },
+  { id: "all", label: "Tất cả sản phẩm (6)" },
+  { id: "agri", label: "Khu 1 · Vườn xanh nông nghiệp", dotColor: "var(--orn)" },
+  { id: "eco", label: "Khu 2 · Công viên & Làng hoa", dotColor: "var(--forest)" },
+  { id: "craft", label: "Khu 3 · Trà đạo & Mỹ nghệ", dotColor: "var(--craft)" },
+  { id: "heritage", label: "Di sản Tây Đô", dotColor: "var(--agri)" },
 ];
 
 const KHRONOS_CDN =
   "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models";
 
 /**
- * 4 sản phẩm mẫu cầm nắm được mang đậm chất văn hóa Việt Nam & miền Tây sông nước.
- * - Ảnh đại diện là ảnh render chính thức từ đúng file .glb (100% khớp hình 3D & AR).
- * - Không gắn file .usdz lệch: `<model-viewer>` tự động xuất chuẩn .usdz từ đúng .glb trên iOS Quick Look.
+ * 6 sản phẩm 3D sắc nét gắn kết trực tiếp với 3 khu vực Tour 360° (2 sản phẩm / khu vực):
+ * - Khu 1 (Vườn Xanh Nông Nghiệp): Chậu Cây Kiểng Sinh Thái + Khay Mây Tre Đan
+ * - Khu 2 (Công Viên Xanh & Làng Hoa): Lọ Hoa Thủy Tinh + Đèn Bão Công Viên
+ * - Khu 3 (Không Gian Xanh Á Đông & Trà Đạo): Tách Trà Sứ + Tượng Rồng Ngọc Cửu Long
+ *
+ * Ảnh avatar là ảnh render chính thức từ chính file .glb (100% khớp hình 3D & AR).
+ * Bỏ trống `usdz` để `<model-viewer>` tự xuất chuẩn `.usdz` từ chính `.glb` trên iOS Quick Look.
  */
 export const PRODUCTS: ProductItem[] = [
+  // ================= KHU 1: VƯỜN XANH NÔNG NGHIỆP (2 SẢN PHẨM) =================
   {
-    slug: "den-bao-thuong-ho-cai-rang",
-    name: "Đèn Bão Thương Hồ Chợ Nổi Cái Răng",
-    category: "heritage",
-    categoryLabel: "Mô hình Di sản",
-    categoryColor: "var(--agri)",
-    origin: "Quận Cái Răng, TP. Cần Thơ",
+    slug: "chau-cay-kieng-sinh-thai-phong-dien",
+    name: "Chậu Cây Kiểng Sinh Thái Miệt Vườn Phong Điền",
+    category: "agri",
+    categoryLabel: "Khu 1 · Vườn xanh nông nghiệp",
+    categoryColor: "var(--orn)",
+    origin: "Huyện Phong Điền, TP. Cần Thơ",
     verified: true,
-    verifiedLabel: "Di sản Sông nước Tây Đô",
-    image: "/images/prod-den-bao.jpg",
+    verifiedLabel: "Khu 1 · Vườn ươm VietGAP",
+    image: "/images/prod-cay-kieng.webp",
     summary:
-      "Chiếc đèn bão cầm tay bằng kim loại và chao thủy tinh trong suốt — vật dụng gắn bó hơn một thế kỷ với những chuyến ghe bầu họp chợ lúc 4 giờ sáng trên sông Cần Thơ.",
+      "Chậu cây kiểng lá xanh trồng trong nhà lưới sinh thái Phong Điền, tái hiện chân thực từng gân lá mỏng xuyên sáng dưới ánh nắng tự nhiên.",
     story:
-      "Trước khi ánh điện phủ sáng ven sông Hậu, chiếc đèn bão treo trước mũi ghe bầu là tín hiệu quen thuộc của bà con thương hồ Chợ Nổi Cái Răng mỗi buổi tinh mơ. Thiết kế khung kim loại chắc chắn giúp ngọn lửa không tắt trước gió sông, nay được phục dựng thành quà tặng lưu niệm di sản và số hóa 3D sắc nét cho CANTHO GREEN EXPO 2027.",
+      "Được ươm trồng trực tiếp tại Khu 1 — Vườn Xanh Nông Nghiệp bằng giá thể xơ dừa hữu cơ và hệ thống tưới tiết kiệm nước. Cây kiểng lá sinh thái có khả năng thanh lọc không khí trong nhà, dễ chăm sóc và đi kèm chậu đất nung mộc mạc mang đậm hơi thở miệt vườn Cần Thơ.",
     ttsScript:
-      "Chào mừng bạn đến với CANTHO GREEN EXPO 2027. Đây là chiếc Đèn Bão Thương Hồ Chợ Nổi Cái Răng, vật dụng cầm tay gắn liền với nhịp sống sông nước hơn trăm năm của thành phố Cần Thơ. Với thân kim loại bền bỉ và bầu kính chắn gió sông, chiếc đèn từng soi sáng những chuyến ghe bầu chở đầy nông sản lúc bình minh. Mời bạn xoay mô hình 3D hoặc bấm Xem AR để đặt thử chiếc đèn lên bàn làm việc.",
-    producer: "Làng nghề Cơ khí & Quà tặng Di sản Cái Răng",
-    moq: "30 sản phẩm / bộ quà tặng lưu niệm",
-    certification: "Sản phẩm Du lịch Tiêu biểu Cần Thơ",
-    traceabilityCode: "CTGE-2027-HER-01",
+      "Chào mừng bạn đến với sản phẩm thuộc Khu 1 Vườn Xanh Nông Nghiệp: Chậu Cây Kiểng Sinh Thái Miệt Vườn Phong Điền. Cây được ươm trồng trong nhà lưới hữu cơ bằng giá thể xơ dừa sạch, nổi bật với tán lá xanh mướt có hiệu ứng xuyên sáng tự nhiên. Bạn hãy bấm Xem 3D hoặc Xem AR để đặt thử chậu cây xanh lên bàn làm việc của mình.",
+    producer: "Vườn Ươm Sinh Thái Phong Điền",
+    moq: "30 chậu / đơn hàng cảnh quan",
+    certification: "VietGAP · Giá thể hữu cơ 100%",
+    traceabilityCode: "CTGE-2027-K1-01",
     traceabilitySteps: [
-      { step: "Tư liệu di sản", detail: "Phục dựng theo mẫu đèn bão truyền thống trên ghe bầu sông Cần Thơ" },
-      { step: "Chế tác thủ công", detail: "Hoàn thiện khung kim loại chống gỉ và bầu kính chịu nhiệt" },
-      { step: "Số hóa 3D PBR", detail: "Tái hiện chân thực độ bóng kim loại và độ trong suốt thủy tinh" },
-      { step: "Trưng bày AR", detail: "Chuẩn hóa tỷ lệ cầm tay 1:1 cho Android Scene Viewer và iOS Quick Look" },
+      { step: "Nhân giống sạch", detail: "Tuyển chọn cây giống khỏe mạnh tại Khu 1 nhà lưới Phong Điền" },
+      { step: "Giá thể hữu cơ", detail: "Sử dụng mụn dừa và phân trùn quế bản địa ĐBSCL" },
+      { step: "Chăm sóc nhà lưới", detail: "Tưới nhỏ giọt tự động, giảm 40% lượng nước tiêu thụ" },
+      { step: "Số hóa 3D xuyên sáng", detail: "Chuẩn PBR tái hiện gân lá xuyên sáng mượt trên Web & AR" },
     ],
-    glb: `${KHRONOS_CDN}/AnisotropyBarnLamp/glTF-Binary/AnisotropyBarnLamp.glb`,
+    glb: `${KHRONOS_CDN}/DiffuseTransmissionPlant/glTF-Binary/DiffuseTransmissionPlant.glb`,
     glbInfo: {
-      triangles: "24,800",
-      dimensions: "0.18m × 0.32m × 0.18m",
+      triangles: "32,400",
+      dimensions: "0.28m × 0.42m × 0.28m",
       format: "GLB (Web/Android) + Auto USDZ (iOS)",
     },
   },
   {
-    slug: "tach-tra-su-miet-vuon-tay-do",
-    name: "Tách Trà Sứ Thủ Công Miệt Vườn Tây Đô",
-    category: "craft",
-    categoryLabel: "Thủ công mỹ nghệ",
-    categoryColor: "var(--craft)",
-    origin: "Quận Bình Thủy, TP. Cần Thơ",
+    slug: "khay-may-tre-dan-nong-san-xanh",
+    name: "Khay Mây Tre Đan Thủ Công Nông Sản Xanh",
+    category: "agri",
+    categoryLabel: "Khu 1 · Vườn xanh nông nghiệp",
+    categoryColor: "var(--orn)",
+    origin: "Huyện Phong Điền & Bình Thủy, TP. Cần Thơ",
     verified: true,
-    verifiedLabel: "Đã xác minh OCOP 4★",
-    image: "/images/prod-tach-tra.jpg",
+    verifiedLabel: "Khu 1 · Bao bì Xanh OCOP",
+    image: "/images/prod-may-tre.webp",
     summary:
-      "Bộ tách trà sứ trắng ngọc kèm đĩa lót cầm tay gọn nhẹ, tôn vinh nét văn hóa thưởng trà sen và trà mãng cầu hiếu khách của người dân miền Tây Nam Bộ.",
+      "Vật phẩm mây tre đan thủ công phủ dầu bóng tự nhiên dùng trưng bày và thu hoạch trái cây sạch tại Khu 1, thay thế hoàn toàn khay nhựa dùng một lần.",
     story:
-      "Ở miệt vườn Cần Thơ, chén trà ấm luôn là lời chào đầu tiên khi khách ghé thăm nhà cổ Bình Thủy hay vườn cây ăn trái Phong Điền. Tách trà được tạo dáng thanh mảnh, lớp men sứ bán trong mờ giúp giữ nhiệt lâu và phản chiếu ánh sáng dịu nhẹ, mang đến trải nghiệm thưởng trà xanh thanh tao.",
+      "Gắn liền với khu nhà lưới nông nghiệp xanh, từng nan mây tre được nghệ nhân Cần Thơ chuốt mịn, đan mắt đều tay và phủ lớp dầu thực vật chống ẩm mốc tự nhiên. Sản phẩm vừa bền chắc khi đựng nông sản miệt vườn, vừa đạt thẩm mỹ cao cho các giỏ quà OCOP xuất khẩu.",
     ttsScript:
-      "Đây là Tách Trà Sứ Thủ Công Miệt Vườn Tây Đô, đại diện cho nét văn hóa thưởng trà hiếu khách của người dân Cần Thơ. Chiếc tách sứ trắng ngọc kèm đĩa lót có thiết kế nhỏ gọn cầm vừa tay, thích hợp dùng cùng trà mãng cầu Phong Điền và trà sen đồng quê. Hãy mở chế độ Xem 3D hoặc Xem AR để quan sát độ mịn của lớp men sứ ở mọi góc nhìn.",
-    producer: "Xưởng Gốm Sứ Nghệ thuật Bình Thủy",
-    moq: "50 bộ / đơn hàng doanh nghiệp",
-    certification: "OCOP 4 Sao · An toàn thực phẩm",
-    traceabilityCode: "CTGE-2027-CRF-02",
+      "Đây là Khay Mây Tre Đan Thủ Công Nông Sản Xanh, sản phẩm thứ hai thuộc Khu 1 Vườn Xanh Nông Nghiệp. Được đan hoàn toàn bằng tay từ nan mây tre tự nhiên phủ dầu bảo vệ sinh thái, khay giúp thay thế đồ nhựa trong thu hoạch và trưng bày trái cây miệt vườn Cần Thơ. Mời bạn xoay mô hình 3D để quan sát kỹ từng đường đan sắc nét.",
+    producer: "HTX Mây Tre Đan Sinh Thái Tây Đô",
+    moq: "100 sản phẩm / đơn hàng đóng gói OCOP",
+    certification: "OCOP 4 Sao · Không nhựa 100%",
+    traceabilityCode: "CTGE-2027-K1-02",
     traceabilitySteps: [
-      { step: "Tuyển đất cao lanh", detail: "Nguyên liệu đất sạch lọc mịn không chì, an toàn sức khỏe" },
-      { step: "Tạo hình & Tráng men", detail: "Phủ men trắng ngọc mịn, giữ nhiệt tối ưu khi pha trà" },
-      { step: "Nung lò gas sạch", detail: "Nung ở 1.260°C giúp giảm phát thải và tăng độ bền cơ học" },
-      { step: "Số hóa 3D/AR", detail: "Chuẩn hóa mô hình 2.4 MB siêu nhẹ, mở tức thì trên 4G" },
+      { step: "Nguyên liệu mây tre", detail: "Thu hoạch tre mây tái tạo bền vững vùng Tây Nam Bộ" },
+      { step: "Đan thủ công", detail: "Nghệ nhân đan mắt cáo chắc chắn, chịu lực tốt" },
+      { step: "Phủ dầu sinh thái", detail: "Chống ẩm mốc tự nhiên, an toàn tiếp xúc thực phẩm" },
+      { step: "Số hóa 3D siêu nhẹ", detail: "Mô hình chỉ 1.2 MB tải tức thì, chuẩn tỷ lệ AR cầm tay" },
     ],
-    glb: `${KHRONOS_CDN}/DiffuseTransmissionTeacup/glTF-Binary/DiffuseTransmissionTeacup.glb`,
+    glb: `${KHRONOS_CDN}/ClearcoatWicker/glTF-Binary/ClearcoatWicker.glb`,
     glbInfo: {
-      triangles: "18,400",
-      dimensions: "0.14m × 0.09m × 0.14m",
+      triangles: "16,200",
+      dimensions: "0.32m × 0.14m × 0.32m",
       format: "GLB (Web/Android) + Auto USDZ (iOS)",
     },
   },
+
+  // ================= KHU 2: CÔNG VIÊN XANH & LÀNG HOA (2 SẢN PHẨM) =================
   {
     slug: "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
     name: "Lọ Hoa Thủy Tinh Nghệ Thuật Làng Hoa Miền Tây",
     category: "eco",
-    categoryLabel: "Kiến trúc & Nội thất xanh",
+    categoryLabel: "Khu 2 · Công viên & Làng hoa",
     categoryColor: "var(--forest)",
-    origin: "Huyện Phong Điền, TP. Cần Thơ",
+    origin: "Quận Bình Thủy, TP. Cần Thơ",
     verified: true,
-    verifiedLabel: "Thủ công Xanh Tiêu biểu",
-    image: "/images/prod-lo-hoa.jpg",
+    verifiedLabel: "Khu 2 · Thủ công Xanh",
+    image: "/images/prod-lo-hoa.webp",
     summary:
-      "Lọ hoa thủy tinh tái chế trong suốt cắm cành hoa tươi miệt vườn, kết hợp nghệ thuật thổi thủy tinh tinh xảo và tinh thần sống xanh bền vững vùng sông nước.",
+      "Lọ hoa thủy tinh tái chế trong suốt cắm cành hoa tươi cắt từ Khu 2 — Công Viên Xanh & Làng Hoa, tôn vinh vẻ đẹp thanh khiết của hoa kiểng miền Tây.",
     story:
-      "Lấy cảm hứng từ sắc hoa rực rỡ mỗi độ xuân về tại các làng hoa kiểng Cần Thơ và Đồng bằng sông Cửu Long, chiếc lọ thủy tinh cầm tay được tái chế từ phôi thủy tinh sạch, kết hợp dáng bình mềm mại như dòng phù sa sông Hậu. Khi đặt trong không gian phòng khách bằng AR, bạn có thể cảm nhận rõ độ khúc xạ ánh sáng tự nhiên qua lớp kính và cành hoa.",
+      "Lấy cảm hứng từ những thảm hoa rực rỡ tại Khu 2 Công Viên Xanh, chiếc lọ thủy tinh cầm tay được thổi từ phôi thủy tinh tái chế độ trong suốt cao. Khi mở 3D hoặc đặt AR lên bàn trà, bạn sẽ thấy rõ hiệu ứng khúc xạ ánh sáng tự nhiên qua lớp kính và sắc hoa tươi.",
     ttsScript:
-      "Xin giới thiệu Lọ Hoa Thủy Tinh Nghệ Thuật Làng Hoa Miền Tây đến từ huyện Phong Điền, thành phố Cần Thơ. Bình được chế tác từ thủy tinh tái chế trong suốt, nâng niu vẻ đẹp tự nhiên của những cành hoa miệt vườn Nam Bộ. Với dung lượng mô hình 3D chỉ 1,7 megabyte, bạn có thể bấm Xem 3D hoặc Xem AR để đặt thử bình hoa ngay trên bàn của mình.",
-    producer: "HTX Sinh vật cảnh & Thủ công Xanh Phong Điền",
+      "Xin giới thiệu sản phẩm thuộc Khu 2 Công Viên Xanh và Làng Hoa: Lọ Hoa Thủy Tinh Nghệ Thuật Làng Hoa Miền Tây. Bình được thổi từ thủy tinh tái chế trong suốt, nâng niu vẻ đẹp tự nhiên của hoa kiểng Cần Thơ. Với dung lượng chỉ 1,7 megabyte, bạn có thể mở Xem 3D hoặc Xem AR để đặt thử bình hoa ngay trên bàn của mình.",
+    producer: "HTX Sinh vật cảnh & Thủ công Xanh Cần Thơ",
     moq: "40 sản phẩm / đơn hàng trang trí",
     certification: "Sản phẩm Xanh Thân thiện Môi trường",
-    traceabilityCode: "CTGE-2027-ECO-03",
+    traceabilityCode: "CTGE-2027-K2-01",
     traceabilitySteps: [
-      { step: "Thủy tinh tái chế", detail: "Thu gom và tinh luyện phôi thủy tinh sạch đạt độ trong cao" },
-      { step: "Thổi tạo dáng", detail: "Tạo hình thủ công nhỏ gọn, dễ cầm nắm và trưng bày bàn trà" },
-      { step: "Cắm hoa miệt vườn", detail: "Kết hợp hoa kiểng đặc trưng từ các nhà vườn sinh thái Cần Thơ" },
-      { step: "Số hóa 3D/AR", detail: "Mô phỏng chuẩn khúc xạ thủy tinh trên nền tảng Web & Mobile AR" },
+      { step: "Thủy tinh tái chế", detail: "Tinh luyện phôi thủy tinh sạch đạt độ trong quang học" },
+      { step: "Thổi tạo dáng", detail: "Tạo hình nhỏ gọn cầm vừa tay, dễ bài trí bàn trà" },
+      { step: "Tuyển hoa Khu 2", detail: "Kết hợp cành hoa tươi từ các thảm hoa sinh thái Cần Thơ" },
+      { step: "Số hóa 3D/AR", detail: "Hiệu ứng khúc xạ thủy tinh chân thực trên Web & Mobile AR" },
     ],
     glb: `${KHRONOS_CDN}/GlassVaseFlowers/glTF-Binary/GlassVaseFlowers.glb`,
     glbInfo: {
@@ -157,29 +159,97 @@ export const PRODUCTS: ProductItem[] = [
     },
   },
   {
+    slug: "den-bao-thuong-ho-cai-rang",
+    name: "Đèn Bão Thương Hồ & Lối Đi Công Viên Xanh",
+    category: "heritage",
+    categoryLabel: "Khu 2 · Công viên & Làng hoa",
+    categoryColor: "var(--agri)",
+    origin: "Quận Cái Răng, TP. Cần Thơ",
+    verified: true,
+    verifiedLabel: "Khu 2 · Di sản Tây Đô",
+    image: "/images/prod-den-bao.webp",
+    summary:
+      "Chiếc đèn bão cầm tay bằng kim loại và bầu kính chắn gió — vừa là điểm nhấn chiếu sáng lối dạo Khu 2 về chiều, vừa là biểu tượng di sản thương hồ sông Cần Thơ.",
+    story:
+      "Gắn bó hơn một thế kỷ với những chuyến ghe bầu họp chợ lúc 4 giờ sáng trên sông Cần Thơ và nay được ứng dụng làm đèn trang trí lối đi sinh thái tại Khu 2 Công Viên Xanh. Kết cấu khung kim loại chắc chắn và bầu thủy tinh trong suốt được số hóa 3D sắc nét tới từng chi tiết ốc vặn và bề mặt xước kim loại.",
+    ttsScript:
+      "Đây là Đèn Bão Thương Hồ và Lối Đi Công Viên Xanh, sản phẩm thứ hai thuộc Khu 2. Chiếc đèn cầm tay mang vẻ đẹp cổ điển của miền sông nước Cái Răng, đồng thời là điểm nhấn ánh sáng ấm áp dọc lối dạo công viên xanh về chiều. Mời bạn xoay mô hình 3D hoặc bấm Xem AR để đặt thử chiếc đèn ngoài đời thực.",
+    producer: "Làng nghề Cơ khí & Quà tặng Di sản Cái Răng",
+    moq: "30 sản phẩm / bộ quà tặng lưu niệm",
+    certification: "Sản phẩm Du lịch Tiêu biểu Cần Thơ",
+    traceabilityCode: "CTGE-2027-K2-02",
+    traceabilitySteps: [
+      { step: "Tư liệu di sản", detail: "Phục dựng theo mẫu đèn bão truyền thống sông Cần Thơ" },
+      { step: "Chế tác kim loại", detail: "Gia công khung kim loại chống gỉ và bầu kính chịu nhiệt" },
+      { step: "Ứng dụng cảnh quan", detail: "Bố trí chiếu sáng nghệ thuật dọc lối đi Khu 2 Công Viên Xanh" },
+      { step: "Trưng bày AR 1:1", detail: "Chuẩn hóa tỷ lệ cầm tay cho Android và iPhone Quick Look" },
+    ],
+    glb: `${KHRONOS_CDN}/AnisotropyBarnLamp/glTF-Binary/AnisotropyBarnLamp.glb`,
+    glbInfo: {
+      triangles: "24,800",
+      dimensions: "0.18m × 0.32m × 0.18m",
+      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+    },
+  },
+
+  // ================= KHU 3: KHÔNG GIAN XANH Á ĐÔNG & TRÀ ĐẠO (2 SẢN PHẨM) =================
+  {
+    slug: "tach-tra-su-miet-vuon-tay-do",
+    name: "Tách Trà Sứ Thủ Công Miệt Vườn Tây Đô",
+    category: "craft",
+    categoryLabel: "Khu 3 · Trà đạo & Mỹ nghệ",
+    categoryColor: "var(--craft)",
+    origin: "Quận Ninh Kiều & Bình Thủy, TP. Cần Thơ",
+    verified: true,
+    verifiedLabel: "Khu 3 · OCOP 4★",
+    image: "/images/prod-tach-tra.webp",
+    summary:
+      "Bộ tách trà sứ trắng ngọc kèm đĩa lót cầm tay tinh tế dùng tại nhà thủy tạ Khu 3, tôn vinh văn hóa thưởng trà sen và trà mãng cầu hiếu khách của người Tây Đô.",
+    story:
+      "Giữa không gian mặt hồ điều hòa và mái gỗ nhà thủy tạ tại Khu 3, chén trà ấm là lời chào mộc mạc nhất dành cho du khách phương xa. Tách trà được tạo dáng thanh mảnh, lớp men sứ bán trong mờ giúp giữ nhiệt lâu và bắt sáng dịu nhẹ, đi kèm bản 3D siêu nhẹ chỉ 2.4 MB.",
+    ttsScript:
+      "Chào mừng bạn đến với sản phẩm thuộc Khu 3 Không Gian Xanh và Trà Đạo: Tách Trà Sứ Thủ Công Miệt Vườn Tây Đô. Chiếc tách sứ trắng ngọc kèm đĩa lót có thiết kế nhỏ gọn cầm vừa tay, thường dùng thưởng thức trà sen và trà mãng cầu bên hồ thủy tạ Cần Thơ. Hãy mở Xem 3D hoặc Xem AR để chiêm ngưỡng lớp men sứ tinh tế.",
+    producer: "Xưởng Gốm Sứ Nghệ thuật Bình Thủy",
+    moq: "50 bộ / đơn hàng doanh nghiệp",
+    certification: "OCOP 4 Sao · An toàn thực phẩm",
+    traceabilityCode: "CTGE-2027-K3-01",
+    traceabilitySteps: [
+      { step: "Đất cao lanh sạch", detail: "Nguyên liệu đất lọc mịn không chì, an toàn sức khỏe" },
+      { step: "Tráng men trắng ngọc", detail: "Lớp men bán trong mờ giữ nhiệt tốt khi pha trà" },
+      { step: "Nung lò gas sạch", detail: "Nung ở 1.260°C giảm khí thải, bền chắc theo thời gian" },
+      { step: "Trưng bày tại Khu 3", detail: "Kết nối trực tiếp với không gian 360° nhà thủy tạ trà đạo" },
+    ],
+    glb: `${KHRONOS_CDN}/DiffuseTransmissionTeacup/glTF-Binary/DiffuseTransmissionTeacup.glb`,
+    glbInfo: {
+      triangles: "18,400",
+      dimensions: "0.14m × 0.09m × 0.14m",
+      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+    },
+  },
+  {
     slug: "tuong-rong-ngoc-my-nghe-cuu-long",
     name: "Tượng Rồng Ngọc Mỹ Nghệ Chín Rồng (Cửu Long)",
-    category: "agri",
-    categoryLabel: "Nông sản & OCOP",
-    categoryColor: "var(--orn)",
+    category: "heritage",
+    categoryLabel: "Khu 3 · Trà đạo & Mỹ nghệ",
+    categoryColor: "var(--craft)",
     origin: "Quận Ninh Kiều, TP. Cần Thơ",
     verified: true,
-    verifiedLabel: "Quà tặng Ngoại giao OCOP 5★",
-    image: "/images/prod-tuong-rong.png",
+    verifiedLabel: "Khu 3 · Quà tặng OCOP 5★",
+    image: "/images/prod-tuong-rong.webp",
     summary:
-      "Tác phẩm điêu khắc tượng Rồng ngọc lục bảo cầm tay tinh xảo, biểu tượng cho vùng đất Chín Rồng trù phú và khát vọng vươn xanh của Đồng bằng sông Cửu Long.",
+      "Tác phẩm điêu khắc tượng Rồng sắc ngọc lục bảo cầm tay trưng bày tại Khu 3, biểu tượng cho vùng đất Chín Rồng trù phú và khát vọng vươn xanh của ĐBSCL.",
     story:
-      "Tên gọi Cửu Long bắt nguồn từ chín nhánh sông uốn lượn như chín con rồng mang phù sa bồi đắp cho Tây Đô trù phú. Tác phẩm tượng Rồng sắc ngọc xanh lục bảo được chế tác tỉ mỉ từng vảy rồng và dáng uốn lượn uyển chuyển, là vật phẩm lưu niệm cao cấp đại diện cho bản sắc Cần Thơ tại CANTHO GREEN EXPO 2027.",
+      "Đặt trang trọng tại không gian mỹ nghệ Á Đông của Khu 3, tượng Rồng ngọc lục bảo gợi nhắc chín nhánh sông Cửu Long mang phù sa bồi đắp cho Tây Đô trù phú. Từng lớp vảy rồng và hiệu ứng xuyên sáng ngọc được tái hiện sắc nét trong mô hình 3D để khách tham quan xoay ngắm ở mọi góc độ.",
     ttsScript:
-      "Đây là Tượng Rồng Ngọc Mỹ Nghệ Chín Rồng, tác phẩm điêu khắc thủ công mang đậm biểu tượng vùng đất Cửu Long trù phú tại quận Ninh Kiều, thành phố Cần Thơ. Tượng nổi bật với sắc ngọc xanh lục bảo xuyên sáng cùng đường nét uốn lượn tinh xảo. Mời bạn xoay mô hình 3D hoặc trải nghiệm Xem AR để chiêm ngưỡng tác phẩm ngay trong lòng bàn tay.",
+      "Đây là Tượng Rồng Ngọc Mỹ Nghệ Chín Rồng, tác phẩm điêu khắc cao cấp thuộc Khu 3 Không Gian Xanh Á Đông và Mỹ Nghệ Cần Thơ. Mang sắc ngọc lục bảo xuyên sáng tinh xảo, tượng là biểu tượng của chín nhánh sông Cửu Long trù phú. Mời bạn xoay mô hình 3D hoặc trải nghiệm Xem AR ngay trong lòng bàn tay.",
     producer: "Hội Nghệ nhân Mỹ nghệ Tây Đô",
     moq: "10 tác phẩm / quà tặng ngoại giao",
     certification: "OCOP 5 Sao · Tác phẩm Mỹ nghệ Tiêu biểu",
-    traceabilityCode: "CTGE-2027-CUL-04",
+    traceabilityCode: "CTGE-2027-K3-02",
     traceabilitySteps: [
-      { step: "Phác thảo biểu tượng", detail: "Lấy cảm hứng từ hình tượng Chín Rồng sông Cửu Long" },
-      { step: "Điêu khắc chi tiết", detail: "Chạm trổ tỉ mỉ từng vảy rồng và đánh bóng sắc ngọc lục bảo" },
-      { step: "Kiểm định chất lượng", detail: "Đóng hộp quà tặng sinh thái đạt chuẩn ngoại giao EXPO 2027" },
+      { step: "Ý tưởng Chín Rồng", detail: "Lấy cảm hứng từ 9 nhánh sông Cửu Long miền Tây Nam Bộ" },
+      { step: "Điêu khắc tỉ mỉ", detail: "Chạm trổ chi tiết từng vảy rồng và đánh bóng sắc ngọc xanh" },
+      { step: "Trưng bày Khu 3", detail: "Tác phẩm điểm nhấn tại nhà thủy tạ không gian xanh Á Đông" },
       { step: "Số hóa 3D/AR", detail: "Hiệu ứng xuyên sáng ngọc chuẩn PBR cho Web, Android và iOS" },
     ],
     glb: `${KHRONOS_CDN}/DragonAttenuation/glTF-Binary/DragonAttenuation.glb`,

@@ -2,7 +2,7 @@ export interface TourHotspotStep {
   index: number;
   title: string;
   detail: string;
-  /** Hash node tương ứng trong tour 360° (vd: #node1, #node2) */
+  /** Hash node (nội bộ /tour360/) hoặc URL điểm chạm trực tiếp (nếu có) */
   nodeHash: string;
 }
 
@@ -25,7 +25,7 @@ export interface TourScene {
   zone: string;
   zoneColor: string;
   thumbnail: string;
-  /** Hash hoặc URL truyền vào iframe 360° (khi có src local, đổi sang /tour360/index.html#node1) */
+  /** Đường dẫn HTML5 Tour 360° (local /tour360/... hoặc URL ngoài như Panoee / vtour.cloud) */
   tourUrl: string;
   description: string;
   intro: string;
@@ -44,308 +44,297 @@ export const SITE_CONFIG = {
   eyebrow: "CANTHO GREEN EXPO 2027 · Thành phố Cần Thơ · Triển lãm Số 3D / AR / 360°",
   heroTitle: "CANTHO GREEN EXPO 2027",
   heroSubtitle:
-    "Không gian triển lãm số Tây Đô — Trải nghiệm Cần Thơ qua Tour 360° chân thực và khám phá bộ sưu tập sản phẩm đặc trưng qua mô hình 3D, thực tế tăng cường AR cùng thuyết minh âm thanh AI.",
+    "Không gian triển lãm số Tây Đô — Khám phá 4 khu vực sinh thái xanh qua Tour 360° đa điểm tương tác siêu nét và trải nghiệm 6 sản phẩm trưng bày 3D, AR gắn kết trực tiếp với từng phân khu.",
   eventDates: "19/03 – 26/09/2027",
   venue: "Trung tâm Xúc tiến Đầu tư – Thương mại & Hội chợ Triển lãm Cần Thơ",
   hours: "08:30 – 21:00 hằng ngày (Mở cửa trực tuyến 24/7)",
-  organizer: "Ban Tổ chức CANTHO GREEN EXPO 2027 · Phiên bản Demo Tĩnh",
+  organizer: "Ban Tổ chức CANTHO GREEN EXPO 2027 · Phiên bản Demo Tích hợp CMS",
   hashtag: "#CanThoGreenExpo2027 #TayDoXanh #3DAR360",
-
-  /**
-   * HƯỚNG DẪN TÍCH HỢP TOUR 360° LOCAL:
-   * Khi bạn có thư mục xuất từ Pano2VR / krpano / 3DVista:
-   * 1. Copy toàn bộ thư mục vào `public/tour360/` (chứa `index.html`, `pano.xml`, `tiles/`, ...)
-   * 2. Đổi `defaultTour360Url` thành `"/tour360/index.html"` và các `tourUrl` bên dưới thành `"/tour360/index.html#node1"`...
-   */
-  defaultTour360Url: "https://vtour.cloud/0cdw87ml/stve3ty6/",
+  defaultTour360Url: "https://tour.panoee.net/lang-son/634c3c6e6f1eac7d24079ed6",
 };
 
 export const HOME_STATS = [
   {
     id: "models",
     value: "3D · AR",
-    label: "Hỗ trợ Android & iOS",
-    sub: "GLB + USDZ chuẩn thực tế",
+    label: "Khớp 100% Web · Android · iOS",
+    sub: "GLB chuẩn PBR + Auto USDZ",
     kind: "ring" as const,
     percent: 96,
   },
   {
     id: "tour360",
-    value: "360° HD",
-    label: "Tour tham quan đa điểm",
-    sub: "Tương thích Pano2VR / WebXR",
+    value: "4 Khu 360°",
+    label: "Tour đa điểm siêu nét",
+    sub: "Di chuyển từng cảnh & tương tác trực tiếp",
     kind: "bar" as const,
-    percent: 90,
+    percent: 95,
   },
   {
     id: "tts",
-    value: "Edge TTS",
-    label: "Thuyết minh AI tiếng Việt",
-    sub: "Giọng đọc tự nhiên theo sản phẩm",
+    value: "TTS AI",
+    label: "Thuyết minh tiếng Việt",
+    sub: "Phát nhanh & hỗ trợ cache MP3",
     kind: "bars" as const,
     bars: [42, 68, 95, 76, 88],
   },
   {
     id: "ocop",
-    value: "4+ Mẫu",
-    label: "Sản phẩm trưng bày 3D",
-    sub: "Thủ công · OCOP · Di sản Cần Thơ",
+    value: "6 Mẫu 3D",
+    label: "Gắn kết theo từng khu vực",
+    sub: "Xoay 360° & đặt thử AR tỷ lệ 1:1",
     kind: "ring" as const,
-    percent: 84,
+    percent: 100,
   },
 ];
 
 export const TOUR_360_SCENES: TourScene[] = [
   {
-    id: "cho-noi-cai-rang",
+    id: "khu-1-di-san-xanh",
     number: "01",
-    title: "Chợ Nổi Cái Răng bình minh",
-    tagline: "Nhịp sống thương hồ trăm năm trên dòng sông Cần Thơ",
-    location: "Quận Cái Răng, TP. Cần Thơ",
-    zone: "Di sản sông nước",
+    title: "Khu 1 · Không Gian Di Sản & Kiến Trúc Xanh",
+    tagline: "Hành trình 360° đa điểm chạm qua không gian cổng di sản, thảm cây xanh và cảnh quan thiên nhiên",
+    location: "Phân khu Triển lãm 01 · Không gian mẫu 360°",
+    zone: "Di sản & Cây xanh",
     zoneColor: "var(--agri)",
-    thumbnail: "/images/tour-cantho-360.jpg",
-    tourUrl: "https://vtour.cloud/0cdw87ml/stve3ty6/#node1",
+    thumbnail: "/images/tour-360-1.webp",
+    tourUrl: "https://tour.panoee.net/lang-son/634c3c6e6f1eac7d24079ed6",
     description:
-      "Góc nhìn toàn cảnh 360° nhịp sống thương hồ trên sông Cần Thơ với những ghe bầu chở đầy nông sản đặc trưng miền Tây.",
+      "Tour 360° đa điểm siêu nét tích hợp bản đồ, góc nhìn trên cao và các điểm di chuyển trực tiếp giữa không gian kiến trúc văn hóa và cảnh quan xanh.",
     intro:
-      "Chợ Nổi Cái Răng là Di sản văn hóa phi vật thể quốc gia, nơi lưu giữ trọn vẹn tinh hoa giao thương sông nước vùng Đồng bằng sông Cửu Long. Thông qua công nghệ ảnh toàn cảnh 360° đa phân giải, du khách có thể tự do xoay nhìn toàn cảnh bình minh trên sông, quan sát những cây 'bẹo' treo nông sản độc đáo và kết nối trực tiếp với các mô hình 3D di sản.",
+      "Khu 1 mở ra không gian thực tế ảo 360° đa điểm chạm với độ phân giải multi-res sắc nét, cho phép khách tham quan tự do di chuyển qua từng lối đi, ngắm toàn cảnh mảng xanh cùng kiến trúc di sản truyền thống. Không gian kết nối trực tiếp với 2 sản phẩm 3D biểu trưng cho văn hóa và di sản Tây Đô.",
     storyLead:
-      "Từ 4 giờ sáng mỗi ngày, hàng trăm ghe bầu hội tụ tạo nên một đô thị thương mại nổi sống động, thân thiện thiên nhiên và đậm đà nghĩa tình Tây Đô.",
+      "Số hóa không gian văn hóa, di sản và cảnh quan xanh bằng Tour 360° đa điểm giúp du khách cảm nhận trọn vẹn chiều sâu triển lãm từ xa.",
     storyBlocks: [
       {
-        heading: "Bối cảnh & ý tưởng bảo tồn số",
-        body: "Hình thành từ đầu thế kỷ 20 tại ngã ba sông Cần Thơ, Chợ Nổi Cái Răng không chỉ là đầu mối nông sản mà còn là không gian văn hóa độc bản. Dự án số hóa 360° ghi lại chân thực khung cảnh bình minh, âm thanh sông nước và kết cấu ghe bầu để quảng bá rộng rãi tới bạn bè quốc tế tại CANTHO GREEN EXPO 2027.",
+        heading: "Di chuyển đa cảnh mượt mà như ngoài thực tế",
+        body: "Hệ thống điểm chạm (hotspot) trực tiếp trên mặt đất và góc nhìn toàn cảnh trên không cho phép chuyển cảnh liên hoàn, phóng to từng chi tiết kiến trúc và tán cây xanh không vỡ nét.",
       },
       {
-        heading: "Cách thức trải nghiệm 360° tương tác",
-        body: "Khách tham quan có thể kéo thả để xoay tự do 360 độ, phóng to quan sát từng chi tiết trên ghe trái cây, di chuyển qua các điểm nhìn trên mặt sông và kết hợp xem mô hình ghe bầu 3D/AR ở tỷ lệ thực.",
+        heading: "Giao diện tiếng Việt trực quan & giàu tương tác",
+        body: "Tích hợp thanh chọn cảnh, bản đồ định vị, thông tin giới thiệu điểm đến và âm thanh không gian, tạo chuẩn mẫu tham chiếu cho hệ thống Tour 360° của CANTHO GREEN EXPO 2027.",
       },
       {
-        heading: "Giá trị du lịch xanh bền vững",
-        body: "Kết hợp du lịch sinh thái không rác thải nhựa trên sông cùng nền tảng triển lãm số giúp lan tỏa ý thức bảo vệ dòng sông Hậu và nâng cao giá trị kinh tế cho bà con thương hồ.",
+        heading: "Gắn kết tác phẩm 3D Di sản & Mỹ nghệ",
+        body: "Từ phân khu di sản xanh này, khách tham quan mở ngay 2 mô hình 3D đặc sắc là Tượng Rồng Ngọc Mỹ Nghệ Cửu Long và Đèn Bão Thương Hồ để xoay ngắm hoặc đặt thử AR.",
       },
     ],
     steps: [
       {
         index: 1,
-        title: "Cây 'bẹo' treo nông sản",
-        detail: "Nghệ thuật quảng bá độc đáo không cần biển hiệu: ghe bán trái cây gì sẽ treo sản vật đó lên sào tre trước mũi ghe.",
-        nodeHash: "#node1",
+        title: "Toàn cảnh không gian di sản xanh",
+        detail: "Bấm trực tiếp vào các mũi tên tròn trên lối đi trong khung 360° để di chuyển sang từng góc cảnh mới.",
+        nodeHash: "#step1",
       },
       {
         index: 2,
-        title: "Ghe bầu & xuồng ba lá",
-        detail: "Phương tiện giao thông thủy truyền thống chế tác từ gỗ vườn Nam Bộ, thích ứng linh hoạt với con nước lớn ròng.",
-        nodeHash: "#node2",
+        title: "Góc nhìn trên cao & bản đồ điểm chạm",
+        detail: "Sử dụng thanh chọn cảnh bên dưới hoặc bản đồ trong tour để chuyển nhanh giữa các điểm dừng tham quan.",
+        nodeHash: "#step2",
       },
       {
         index: 3,
-        title: "Chuỗi nông sản miệt vườn",
-        detail: "Kết nối trực tiếp trái cây tươi Phong Điền, gạo sạch Cờ Đỏ và đặc sản OCOP từ nhà vườn đến người tiêu dùng.",
-        nodeHash: "#node3",
+        title: "Kết nối sản phẩm 3D Di sản",
+        detail: "Kéo xuống bên dưới để trải nghiệm 3D, AR và nghe thuyết minh AI về các tác phẩm mỹ nghệ di sản.",
+        nodeHash: "#step3",
       },
     ],
     metrics: [
-      { value: "100+ năm", label: "Lịch sử hình thành văn hóa thương hồ" },
-      { value: "360° HD", label: "Ảnh toàn cảnh đa điểm tương tác" },
-      { value: "Di sản QG", label: "Văn hóa phi vật thể cấp Quốc gia" },
+      { value: "Multi-Res", label: "Ảnh toàn cảnh đa phân giải siêu nét" },
+      { value: "Đa điểm", label: "Di chuyển tự do giữa nhiều cảnh thực tế" },
+      { value: "2 Mẫu 3D", label: "Tượng Rồng Ngọc & Đèn Bão Di Sản" },
     ],
     ttsScript:
-      "Chào mừng bạn đến với điểm chạm 360 độ Chợ Nổi Cái Răng bình minh tại CANTHO GREEN EXPO 2027. Đây là di sản văn hóa phi vật thể quốc gia của thành phố Cần Thơ, nơi tái hiện trọn vẹn nhịp sống thương hồ với hàng trăm ghe bầu và cây bẹo treo đầy nông sản miệt vườn. Bạn có thể kéo xoay khung hình 360 độ phía trên hoặc chọn các sản phẩm 3D di sản ngay bên dưới.",
+      "Chào mừng bạn đến với Khu 1: Không Gian Di Sản và Kiến Trúc Xanh trong triển lãm số CANTHO GREEN EXPO 2027. Bạn có thể kéo xoay toàn cảnh, bấm trực tiếp vào các điểm mũi tên trên mặt đất để di chuyển qua nhiều góc nhìn khác nhau, và khám phá 2 sản phẩm 3D di sản bên dưới.",
     relatedProductSlugs: [
-      "den-bao-thuong-ho-cai-rang",
-      "tach-tra-su-miet-vuon-tay-do",
       "tuong-rong-ngoc-my-nghe-cuu-long",
+      "den-bao-thuong-ho-cai-rang",
     ],
   },
   {
-    id: "nha-trien-lam-xanh",
+    id: "khu-2-sinh-thai-thuc-vat",
     number: "02",
-    title: "Nhà Triển lãm Xanh Tây Đô",
-    tagline: "Kiến trúc tre gỗ sinh thái hòa quyện cùng mặt nước Cần Thơ",
-    location: "Quận Ninh Kiều, TP. Cần Thơ",
-    zone: "Kiến trúc sinh thái",
+    title: "Khu 2 · Khu Sinh Thái Nguồn Nước & Rừng Xanh",
+    tagline: "Khám phá dòng nước tự nhiên nhiều tầng giữa hệ sinh thái rừng nhiệt đới và thảm thực vật xanh",
+    location: "Phân khu Triển lãm 02 · Không gian mẫu 360°",
+    zone: "Sinh thái rừng nước",
     zoneColor: "var(--forest)",
-    thumbnail: "/images/hero-cantho-pavilion.jpg",
-    tourUrl: "https://vtour.cloud/0cdw87ml/stve3ty6/#node2",
+    thumbnail: "/images/tour-360-2.webp",
+    tourUrl: "https://tour.panoee.net/may-waterfall/64ae1436440d4026a95cb137",
     description:
-      "Không gian kiến trúc tre gỗ kết hợp mặt nước sinh thái, nơi quy tụ các gian hàng 3D và trải nghiệm tương tác xanh.",
+      "Trải nghiệm 360° đa điểm chạm giữa không gian suối thác trong xanh và tán rừng nhiệt đới rợp bóng mát.",
     intro:
-      "Lấy cảm hứng từ hình dáng cánh sen và mái ghe miền Tây, Nhà Triển lãm Xanh Tây Đô là trung tâm kết nối của CANTHO GREEN EXPO 2027. Công trình sử dụng vật liệu tre tầm vông địa phương, thông gió tự nhiên và mặt nước điều hòa vi khí hậu.",
+      "Khu 2 đưa người xem hòa mình vào bầu không khí mát lành của hệ sinh thái nước tự nhiên và thảm thực vật rừng nhiệt đới xanh mướt. Người dùng có thể bấm chuyển qua lại nhiều vị trí đứng dọc bờ suối và trên cao, kết nối trực tiếp tới 2 sản phẩm 3D gắn với nông nghiệp và thực vật xanh: Chậu Cây Kiểng Sinh Thái và Khay Mây Tre Đan.",
     storyLead:
-      "Một không gian triển lãm mở, nơi kiến trúc bản địa gặp gỡ công nghệ trưng bày 3D, AR và 360° hiện đại.",
+      "Nguồn nước trong lành và thảm thực vật xanh là nền tảng của du lịch sinh thái và nông nghiệp bền vững.",
     storyBlocks: [
       {
-        heading: "Bối cảnh & ý tưởng kiến trúc",
-        body: "Công trình hướng tới mục tiêu giảm phát thải carbon tối đa bằng kết cấu tre đan mô-đun có thể tháo lắp và tái sử dụng sau kỳ triển lãm, đồng thời tạo điểm nhấn thị giác đậm bản sắc Nam Bộ.",
+        heading: "Hệ sinh thái nước & rừng nhiệt đới sống động",
+        body: "Góc máy 360° đặt tại nhiều cao độ khác nhau dọc theo dòng nước giúp du khách quan sát cận cảnh thềm đá tự nhiên và tán cây rừng xanh mát.",
       },
       {
-        heading: "Không gian trưng bày đa giác quan",
-        body: "Bên trong nhà triển lãm chia thành 4 phân khu trải nghiệm: Di sản sông nước, Nông nghiệp xanh, Thủ công mỹ nghệ và Không gian tương tác AR/3D dành cho khách tham quan trực tiếp lẫn trực tuyến.",
+        heading: "Trải nghiệm đa nền tảng mượt mà",
+        body: "Tối ưu hiển thị từ màn hình máy tính độ phân giải cao tới điện thoại cảm ứng, hỗ trợ chế độ toàn màn hình và xoay cảm biến con quay hồi chuyển.",
       },
       {
-        heading: "Giá trị kết nối toàn cầu",
-        body: "Khách quốc tế dù ở bất kỳ đâu vẫn có thể bước vào tham quan từng gian hàng qua tour 360° và đặt thử hiện vật AR ngay trên điện thoại cá nhân.",
+        heading: "Liên kết sản phẩm 3D Thực vật & Thủ công Xanh",
+        body: "Hai mô hình 3D Chậu Cây Kiểng Sinh Thái Phong Điền và Khay Mây Tre Đan Nông Sản Xanh phản ánh trực tiếp tinh thần sống xanh hài hòa cùng tự nhiên.",
       },
     ],
     steps: [
       {
         index: 1,
-        title: "Mái vòm tre tầm vông",
-        detail: "Kết cấu đan mắt cáo giúp lọc ánh nắng tự nhiên, giảm nhiệt độ bên trong nhà triển lãm từ 4 đến 6 độ C.",
-        nodeHash: "#node2",
+        title: "Ngắm không gian sinh thái nước 360°",
+        detail: "Xoay khung hình và phóng to để quan sát độ sắc nét của dòng nước và tán cây xanh xung quanh.",
+        nodeHash: "#step1",
       },
       {
         index: 2,
-        title: "Khu trình diễn 3D & AR",
-        detail: "Trạm tương tác cho phép khách quét mã QR để chiêm ngưỡng sản phẩm Cần Thơ dưới dạng mô hình 3D tỷ lệ thực.",
-        nodeHash: "#node3",
+        title: "Di chuyển dọc các điểm ngắm cảnh",
+        detail: "Chạm các điểm nút chuyển cảnh trong tour để đi dọc bờ suối và chuyển lên góc nhìn toàn cảnh.",
+        nodeHash: "#step2",
       },
       {
         index: 3,
-        title: "Kênh nước điều hòa sinh thái",
-        detail: "Hồ cảnh quan kết hợp cây thủy sinh bản địa tạo hệ vi khí hậu mát mẻ và tái hiện hình ảnh sông nước Tây Đô.",
-        nodeHash: "#node4",
+        title: "Khám phá 2 mẫu 3D Nông nghiệp Xanh",
+        detail: "Mở xem 3D & AR cho Chậu Cây Kiểng Sinh Thái và Khay Mây Tre Đan ngay phía dưới.",
+        nodeHash: "#step3",
       },
     ],
     metrics: [
-      { value: "100%", label: "Vật liệu tre gỗ thân thiện môi trường" },
-      { value: "4 Khu", label: "Không gian trưng bày số chuyên đề" },
-      { value: "24/7", label: "Mở cửa tham quan trực tuyến toàn cầu" },
+      { value: "4K+ 360°", label: "Độ sắc nét chuẩn đa phân giải" },
+      { value: "100%", label: "Không gian mặt nước & rừng cây tự nhiên" },
+      { value: "2 Mẫu 3D", label: "Cây Kiểng Sinh Thái & Khay Mây Tre" },
     ],
     ttsScript:
-      "Chào mừng bạn tham quan Nhà Triển lãm Xanh Tây Đô tại quận Ninh Kiều, thành phố Cần Thơ. Công trình mang cảm hứng cánh sen và mái ghe sông nước với kết cấu tre đan sinh thái thông gió tự nhiên. Mời bạn xoay tự do góc nhìn 360 độ để khám phá không gian kiến trúc xanh và các sản phẩm trưng bày 3D nổi bật.",
+      "Chào mừng bạn đến với Khu 2: Khu Sinh Thái Nguồn Nước và Rừng Xanh tại CANTHO GREEN EXPO 2027. Không gian 360 độ tái hiện sống động hệ sinh thái nước trong lành giữa thảm thực vật nhiệt đới. Hãy bấm vào các nút di chuyển trong tour để thay đổi vị trí tham quan và khám phá 2 sản phẩm 3D xanh bên dưới.",
     relatedProductSlugs: [
-      "tuong-rong-ngoc-my-nghe-cuu-long",
-      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
-      "den-bao-thuong-ho-cai-rang",
+      "chau-cay-kieng-sinh-thai-phong-dien",
+      "khay-may-tre-dan-nong-san-xanh",
     ],
   },
   {
-    id: "vuon-sinh-thai-phong-dien",
+    id: "khu-3-du-lich-sinh-thai-mo",
     number: "03",
-    title: "Miệt vườn sinh thái Phong Điền",
-    tagline: "Vành đai xanh nông nghiệp hữu cơ và du lịch miệt vườn Cần Thơ",
-    location: "Huyện Phong Điền, TP. Cần Thơ",
-    zone: "Nông nghiệp xanh",
+    title: "Khu 3 · Không Gian Nghỉ Dưỡng & Đồi Xanh Sinh Thái",
+    tagline: "Mô hình du lịch sinh thái bền vững giữa đồi cây xanh, lối dạo tự nhiên và không gian mở",
+    location: "Phân khu Triển lãm 03 · Không gian mẫu 360°",
+    zone: "Du lịch sinh thái",
     zoneColor: "var(--orn)",
-    thumbnail: "/images/tour-cantho-360.jpg",
-    tourUrl: "https://vtour.cloud/0cdw87ml/stve3ty6/#node3",
+    thumbnail: "/images/tour-360-3.webp",
+    tourUrl: "https://tour.panoee.net/destar/99",
     description:
-      "Trải nghiệm không gian vườn cây ăn trái hữu cơ, du lịch sinh thái bền vững và mô hình canh tác giảm phát thải.",
+      "Dạo bước 360° qua không gian nghỉ dưỡng sinh thái giữa thiên nhiên xanh với nhiều điểm dừng tham quan từ lối dạo sân vườn đến khu lưu trú mở.",
     intro:
-      "Được mệnh danh là lá phổi xanh của thành phố Cần Thơ, huyện Phong Điền nổi tiếng với hệ thống kênh rạch rợp bóng cây ăn trái như dâu Hạ Châu, mãng cầu, sầu riêng và ca cao hữu cơ. Tour 360° đưa bạn dạo bước giữa những tán vườn mát lành và tìm hiểu quy trình canh tác đạt chuẩn VietGAP.",
+      "Khu 3 giới thiệu xu hướng du lịch sinh thái nghỉ dưỡng gần gũi thiên nhiên với mật độ cây xanh cao, kiến trúc nhẹ thân thiện môi trường và các lối dạo bộ ngoài trời. Khách tham quan có thể bấm di chuyển qua nhiều điểm trong khuôn viên, đồng thời trải nghiệm 2 sản phẩm 3D gắn với không gian dã ngoại và thủ công xanh: Đèn Bão Công Viên Xanh và Khay Mây Tre Đan.",
     storyLead:
-      "Nông nghiệp sinh thái gắn với du lịch cộng đồng — nơi mỗi trái ngọt đều minh bạch nguồn gốc từ gốc cây đến bàn ăn.",
+      "Kiến trúc mở hài hòa cảnh quan xanh mang đến chuẩn mực mới cho du lịch sinh thái bền vững.",
     storyBlocks: [
       {
-        heading: "Bối cảnh & lợi thế tự nhiên",
-        body: "Hệ thống đất phù sa ngọt bồi đắp quanh năm tạo điều kiện lý tưởng cho hàng nghìn hecta vườn cây ăn trái đặc sản. Các hợp tác xã tại Phong Điền tiên phong chuyển đổi sang phân bón hữu cơ và tưới tiết kiệm nước.",
+        heading: "Không gian nghỉ dưỡng mở giữa thiên nhiên",
+        body: "Các khu lưu trú sinh thái và lối dạo được bố trí nương theo cảnh quan tự nhiên, giữ nguyên thảm cỏ và tán cây xanh nhằm giảm tối đa tác động đến môi trường.",
       },
       {
-        heading: "Số hóa nhật ký nông sản",
-        body: "Mỗi sản phẩm OCOP từ Phong Điền đều gắn mã QR truy xuất nguồn gốc, cho phép người mua xem toàn cảnh 360° chính khu vườn canh tác và quy trình chế biến sạch.",
+        heading: "Hành trình tham quan đa node linh hoạt",
+        body: "Người dùng dễ dàng đi từ khu vực lối vào, sân sinh hoạt ngoài trời đến từng không gian nghỉ dưỡng chỉ bằng một cú chạm vào các điểm mũi tên trên màn hình 360°.",
       },
       {
-        heading: "Hiệu quả kinh tế & môi trường",
-        body: "Mô hình kết hợp vườn sinh thái và chế biến sâu (trà mãng cầu, mật ong hoa nhãn, trái cây sấy lạnh) giúp nâng cao thu nhập bền vững cho nhà vườn.",
+        heading: "Ứng dụng sản phẩm thủ công & chiếu sáng sinh thái",
+        body: "Kết hợp Đèn Bão chiếu sáng ấm áp về đêm cùng các vật dụng Khay Mây Tre Đan thân thiện môi trường giúp nâng tầm trải nghiệm xanh cho du khách.",
       },
     ],
     steps: [
       {
         index: 1,
-        title: "Canh tác hữu cơ VietGAP",
-        detail: "Hạn chế tối đa hóa chất, sử dụng thiên địch và phân ủ vi sinh bảo vệ hệ sinh thái đất vườn.",
-        nodeHash: "#node3",
+        title: "Toàn cảnh khuôn viên xanh sinh thái",
+        detail: "Xoay 360° quan sát bố cục khuôn viên sinh thái và bấm các điểm chạm để đi sâu vào từng phân khu.",
+        nodeHash: "#step1",
       },
       {
         index: 2,
-        title: "Chế biến sâu nông sản OCOP",
-        detail: "Công nghệ sấy lạnh giữ trọn hương vị tự nhiên cho trà mãng cầu và đặc sản trái cây Phong Điền.",
-        nodeHash: "#node4",
+        title: "Khám phá không gian lưu trú sinh thái",
+        detail: "Chuyển cảnh vào khu vực nghỉ dưỡng mở, quan sát cách bố trí nội thất gắn kết với cảnh quan bên ngoài.",
+        nodeHash: "#step2",
       },
       {
         index: 3,
-        title: "Du lịch trải nghiệm không rác nhựa",
-        detail: "Sử dụng bao bì lá chuối, giấy kraft và giỏ tre đan trong mọi hoạt động đón khách tham quan miệt vườn.",
-        nodeHash: "#node1",
+        title: "Đặt thử 3D/AR phụ kiện sinh thái",
+        detail: "Trải nghiệm mô hình 3D Đèn Bão Thương Hồ và Khay Mây Tre Đan với tỷ lệ cầm tay chuẩn xác.",
+        nodeHash: "#step3",
       },
     ],
     metrics: [
-      { value: "VietGAP", label: "Chuẩn canh tác nông nghiệp an toàn" },
-      { value: "OCOP 5★", label: "Chuỗi đặc sản miệt vườn tiêu biểu" },
-      { value: "0% Nhựa", label: "Bao bì sinh thái thân thiện môi trường" },
+      { value: "Đa cảnh", label: "Di chuyển tự do từ lối dạo đến khu nghỉ" },
+      { value: "Eco Style", label: "Mô hình du lịch sinh thái giảm phát thải" },
+      { value: "2 Mẫu 3D", label: "Đèn Bão Sinh Thái & Khay Mây Tre Đan" },
     ],
     ttsScript:
-      "Bạn đang khám phá Miệt vườn sinh thái Phong Điền — vành đai xanh nông nghiệp hữu cơ của thành phố Cần Thơ. Tại đây, các hợp tác xã áp dụng quy trình canh tác sạch, chế biến sâu trà mãng cầu, mật ong hoa nhãn và gắn mã truy xuất nguồn gốc minh bạch. Hãy xoay khung hình 360 độ để cảm nhận không gian miệt vườn xanh mát.",
+      "Chào mừng bạn đến với Khu 3: Không Gian Nghỉ Dưỡng và Đồi Xanh Sinh Thái. Bạn đang trải nghiệm mô hình du lịch sinh thái gần gũi thiên nhiên qua góc nhìn 360 độ đa điểm sắc nét. Hãy bấm các điểm di chuyển trong tour để tham quan khuôn viên và xem 2 mẫu 3D đặc trưng ở bên dưới.",
     relatedProductSlugs: [
-      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
-      "tach-tra-su-miet-vuon-tay-do",
       "den-bao-thuong-ho-cai-rang",
+      "khay-may-tre-dan-nong-san-xanh",
     ],
   },
   {
-    id: "lang-nghe-thu-cong",
+    id: "khu-4-vuon-nhiet-doi-tra-dao",
     number: "04",
-    title: "Không gian Làng nghề & OCOP",
-    tagline: "Tinh hoa bàn tay nghệ nhân đan tre, gốm mỹ nghệ đất Tây Đô",
-    location: "Quận Bình Thủy, TP. Cần Thơ",
-    zone: "Thủ công mỹ nghệ",
+    title: "Khu 4 · Vườn Nhiệt Đới & Không Gian Thưởng Trà",
+    tagline: "Khu vườn nhiệt đới xanh mướt, mặt hồ thư giãn và nghệ thuật bài trí hoa kiểng – trà đạo",
+    location: "Phân khu Triển lãm 04 · Không gian mẫu 360°",
+    zone: "Vườn xanh & Trà đạo",
     zoneColor: "var(--craft)",
-    thumbnail: "/images/hero-cantho-pavilion.jpg",
-    tourUrl: "https://vtour.cloud/0cdw87ml/stve3ty6/#node4",
+    thumbnail: "/images/tour-360-4.webp",
+    tourUrl: "https://tour.panoee.net/ethanvillatour/garden-3",
     description:
-      "Khám phá khu trưng bày nghề đan đát, gốm mỹ nghệ và các sản phẩm OCOP đạt chuẩn xuất khẩu của thành phố Cần Thơ.",
+      "Khám phá 360° khu vườn nhiệt đới rợp bóng cây xanh, hồ nước trong vắt và kiến trúc gỗ thanh lịch kết nối tinh hoa hoa kiểng – trà đạo.",
     intro:
-      "Không gian Làng nghề & OCOP Bình Thủy tôn vinh những người giữ lửa nghề truyền thống như đan tre tầm vông, gốm phù sa sông Hậu và dệt chiếu thủ công. Tại đây, các tác phẩm được số hóa 3D sắc nét giúp nhà nhập khẩu và khách tham quan kiểm tra từng đường nét thủ công ngay trên trình duyệt.",
+      "Khu 4 tái hiện trọn vẹn vẻ đẹp thanh bình của một khu vườn nhiệt đới Á Đông với tán cây xanh dày, lối đi lát đá tự nhiên và không gian thư giãn bên mặt nước. Từ điểm nhìn khu vườn 360° sắc nét này, du khách có thể bước vào từng góc kiến trúc và khám phá 2 sản phẩm 3D tinh tế: Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công Tây Đô.",
     storyLead:
-      "Khi di sản thủ công trăm năm bước vào không gian số 3D & AR để chinh phục thị trường quốc tế.",
+      "Vườn cây nhiệt đới kết hợp mặt nước và kiến trúc mở tạo nên không gian hoàn hảo để thưởng trà và chiêm ngưỡng nghệ thuật hoa kiểng.",
     storyBlocks: [
       {
-        heading: "Bối cảnh làng nghề Bình Thủy",
-        body: "Các làng nghề ven sông Hậu từ lâu đã nổi tiếng với sản phẩm mây tre đan bền đẹp và đồ gốm mộc mạc. Việc kết hợp thiết kế đương đại giúp sản phẩm dễ dàng ứng dụng vào không gian sống hiện đại.",
+        heading: "Cảnh quan vườn nhiệt đới nhiều tầng tán",
+        body: "Sự kết hợp giữa cây bóng mát, bụi hoa lá nhiệt đới và mặt nước giúp điều hòa vi khí hậu tự nhiên, mang lại sự mát mẻ và thư thái đặc trưng.",
       },
       {
-        heading: "Số hóa 3D hỗ trợ xúc tiến thương mại",
-        body: "Thay vì chỉ xem ảnh 2D tĩnh, đối tác nước ngoài có thể xoay 360° từng mẫu đèn tre, bình gốm và đặt thử vào không gian nội thất qua tính năng AR chuẩn kích thước thực.",
+        heading: "Di chuyển mượt mà từ vườn vào không gian trong nhà",
+        body: "Các điểm chạm chuyển cảnh cho phép đi dọc khu vườn, ngắm hồ nước và bước thẳng vào không gian tiếp khách thưởng trà với độ chi tiết ánh sáng cực cao.",
       },
       {
-        heading: "Tạo sinh kế bền vững cho nghệ nhân",
-        body: "Mỗi đơn hàng xuất khẩu trực tiếp góp phần duy trì thu nhập ổn định cho hàng trăm hộ gia đình làng nghề và khuyến khích thế hệ trẻ tiếp nối nghề truyền thống.",
+        heading: "Tôn vinh nghệ thuật bài trí Hoa & Trà Đạo",
+        body: "Hai sản phẩm 3D Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công được số hóa vật liệu xuyên sáng PBR, sẵn sàng để đặt thử AR trên bàn trà thực tế.",
       },
     ],
     steps: [
       {
         index: 1,
-        title: "Tuyển chọn nguyên liệu tự nhiên",
-        detail: "Tre tầm vông trưởng thành và đất sét phù sa sông Hậu được khai thác có kiểm soát, tái tạo bền vững.",
-        nodeHash: "#node4",
+        title: "Không gian khu vườn nhiệt đới",
+        detail: "Bắt đầu từ lối vườn xanh mướt, xoay 360° để ngắm hệ thực vật nhiệt đới và ánh sáng tự nhiên.",
+        nodeHash: "#step1",
       },
       {
         index: 2,
-        title: "Chế tác thủ công tỉ mỉ",
-        detail: "Từng họa tiết hoa sen, sóng nước và nan tre đan được nghệ nhân hoàn thiện hoàn toàn bằng tay.",
-        nodeHash: "#node2",
+        title: "Hồ nước & không gian nghỉ dưỡng mở",
+        detail: "Bấm các nút di chuyển trong tour để bước tới khu vực hồ nước và không gian kiến trúc gỗ bên trong.",
+        nodeHash: "#step2",
       },
       {
         index: 3,
-        title: "Chuẩn hóa xuất khẩu & 3D/AR",
-        detail: "Đóng gói sinh thái, chứng nhận OCOP và xuất bản mô hình 3D + thuyết minh AI đa nền tảng.",
-        nodeHash: "#node1",
+        title: "Trải nghiệm 3D Lọ Hoa & Tách Trà Sứ",
+        detail: "Mở xem 3D, đặt thử AR và nghe thuyết minh tiếng Việt cho 2 sản phẩm tinh hoa của Khu 4.",
+        nodeHash: "#step3",
       },
     ],
     metrics: [
-      { value: "100%", label: "Chế tác thủ công từ nguyên liệu xanh" },
-      { value: "1:1 AR", label: "Hiển thị chuẩn kích thước thực tế" },
-      { value: "OCOP", label: "Sản phẩm tiêu biểu xuất khẩu Cần Thơ" },
+      { value: "HDR 360°", label: "Ánh sáng & chi tiết khu vườn cực sắc nét" },
+      { value: "Trong · Ngoài", label: "Di chuyển liền mạch từ vườn vào nội thất" },
+      { value: "2 Mẫu 3D", label: "Lọ Hoa Thủy Tinh & Tách Trà Sứ Tây Đô" },
     ],
     ttsScript:
-      "Chào mừng bạn đến với Không gian Làng nghề và sản phẩm OCOP tại quận Bình Thủy, thành phố Cần Thơ. Đây là nơi quy tụ tinh hoa nghề đan tre sinh thái và gốm mỹ nghệ phù sa sông Hậu. Mời bạn khám phá không gian trưng bày 360 độ và chọn xem các tác phẩm 3D, AR ngay phía dưới.",
+      "Chào mừng bạn đến với Khu 4: Vườn Nhiệt Đới và Không Gian Thưởng Trà tại CANTHO GREEN EXPO 2027. Hãy xoay khung hình 360 độ và bấm vào các điểm di chuyển để dạo quanh khu vườn nhiệt đới xanh mát, hồ nước trong vắt, và khám phá 2 tác phẩm 3D tinh tế của không gian này là Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công Tây Đô.",
     relatedProductSlugs: [
-      "tach-tra-su-miet-vuon-tay-do",
-      "tuong-rong-ngoc-my-nghe-cuu-long",
       "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
+      "tach-tra-su-miet-vuon-tay-do",
     ],
   },
 ];

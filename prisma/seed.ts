@@ -6,7 +6,7 @@ import { TOUR_360_SCENES } from "../src/data/site";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding CANTHO GREEN EXPO 2027 database...");
+  console.log("Seeding CANTHO GREEN EXPO 2027 database (4 green 360° zones + 6 linked 3D products)...");
 
   // 1. Seed single AdminUser
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@canthoexpo.vn")
@@ -21,10 +21,7 @@ async function main() {
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    update: {
-      role: "ADMIN",
-      isActive: true,
-    },
+    update: { role: "ADMIN", isActive: true },
     create: {
       email: adminEmail,
       passwordHash,
@@ -34,14 +31,11 @@ async function main() {
   });
   console.log(`- AdminUser ready: ${adminEmail}`);
 
-  // 2. Replace old static demo slugs and upsert the 4 matched Mekong Delta 3D products
-  const oldDemoSlugs = [
-    "den-tre-dan-sinh-thai-tay-do",
-    "binh-gom-hoa-tiet-song-hau",
-    "mo-hinh-ghe-cho-noi-cai-rang",
-    "bo-qua-tang-ocop-nong-san-xanh",
-  ];
-  await prisma.product.deleteMany({ where: { slug: { in: oldDemoSlugs } } });
+  // 2. Replace old demo products with the 6 matched Mekong Delta 3D products
+  const currentProductSlugs = PRODUCTS.map((p) => p.slug);
+  await prisma.product.deleteMany({
+    where: { slug: { notIn: currentProductSlugs } },
+  });
 
   const productIdBySlug = new Map<string, string>();
   for (let i = 0; i < PRODUCTS.length; i++) {
@@ -69,6 +63,7 @@ async function main() {
         usdzUrl: p.usdz ?? null,
         glbMeta: p.glbInfo,
         ttsScript: p.ttsScript,
+        status: "PUBLISHED",
         sortOrder: i,
       },
       create: {
@@ -101,12 +96,37 @@ async function main() {
   }
   console.log(`- Seeded ${PRODUCTS.length} 3D products.`);
 
-  // 3. Seed Tour 360° Scenes & Product Links
+  // 3. Replace old demo 360° scenes with the 4 green eco zones and link 2 products each
+  const currentSceneSlugs = TOUR_360_SCENES.map((s) => s.id);
+  await prisma.tourScene.deleteMany({
+    where: { slug: { notIn: currentSceneSlugs } },
+  });
+
   for (let i = 0; i < TOUR_360_SCENES.length; i++) {
     const s = TOUR_360_SCENES[i];
+    const sourceType = s.tourUrl.startsWith("http") ? "EXTERNAL_URL" : "ZIP_PACKAGE";
     const sceneRow = await prisma.tourScene.upsert({
       where: { slug: s.id },
-      update: {},
+      update: {
+        number: s.number,
+        title: s.title,
+        tagline: s.tagline,
+        location: s.location,
+        zone: s.zone,
+        zoneColor: s.zoneColor,
+        thumbnailUrl: s.thumbnail,
+        tourSourceType: sourceType,
+        tourEntryUrl: s.tourUrl,
+        description: s.description,
+        intro: s.intro,
+        storyLead: s.storyLead,
+        storyBlocks: s.storyBlocks as unknown as Prisma.InputJsonValue,
+        steps: s.steps as unknown as Prisma.InputJsonValue,
+        metrics: s.metrics as unknown as Prisma.InputJsonValue,
+        ttsScript: s.ttsScript,
+        status: "PUBLISHED",
+        sortOrder: i,
+      },
       create: {
         slug: s.id,
         number: s.number,
@@ -116,7 +136,7 @@ async function main() {
         zone: s.zone,
         zoneColor: s.zoneColor,
         thumbnailUrl: s.thumbnail,
-        tourSourceType: "EXTERNAL_URL",
+        tourSourceType: sourceType,
         tourEntryUrl: s.tourUrl,
         description: s.description,
         intro: s.intro,
@@ -130,18 +150,15 @@ async function main() {
       },
     });
 
+    await prisma.tourSceneProduct.deleteMany({
+      where: { tourSceneId: sceneRow.id },
+    });
+
     for (let j = 0; j < s.relatedProductSlugs.length; j++) {
       const prodId = productIdBySlug.get(s.relatedProductSlugs[j]);
       if (!prodId) continue;
-      await prisma.tourSceneProduct.upsert({
-        where: {
-          tourSceneId_productId: {
-            tourSceneId: sceneRow.id,
-            productId: prodId,
-          },
-        },
-        update: { sortOrder: j },
-        create: {
+      await prisma.tourSceneProduct.create({
+        data: {
           tourSceneId: sceneRow.id,
           productId: prodId,
           sortOrder: j,
@@ -149,7 +166,7 @@ async function main() {
       });
     }
   }
-  console.log(`- Seeded ${TOUR_360_SCENES.length} 360° tour scenes.`);
+  console.log(`- Seeded ${TOUR_360_SCENES.length} green 360° zones (2 linked 3D products each).`);
   console.log("Seed completed successfully!");
 }
 

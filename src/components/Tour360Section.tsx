@@ -66,9 +66,10 @@ export function Tour360Section({
               className="mt-2 max-w-[680px] text-[15.5px]"
               style={{ color: "var(--muted)" }}
             >
-              Khám phá trực quan không gian sông nước và khu triển lãm Tây Đô ở góc nhìn
-              toàn cảnh 360° tương tác mượt mà. Bấm vào từng thẻ điểm chạm bên dưới để
-              mở trang trải nghiệm 360° chi tiết kèm thuyết minh AI.
+              Khám phá trực quan không gian sông nước và khu triển lãm Tây Đô ở
+              góc nhìn toàn cảnh 360° tương tác mượt mà. Bấm vào từng thẻ điểm
+              chạm bên dưới để mở trang trải nghiệm 360° chi tiết kèm thuyết
+              minh AI.
             </p>
           </div>
 
@@ -93,7 +94,7 @@ export function Tour360Section({
         </div>
 
         {/* Quick Scene Switcher Pills above embedded preview */}
-        <div className="mb-3.5 flex flex-wrap items-center gap-2">
+        {/* <div className="mb-3.5 flex flex-wrap items-center gap-2">
           {safeScenes.map((scene) => {
             const active = scene.id === activeScene.id;
             return (
@@ -121,7 +122,7 @@ export function Tour360Section({
               </button>
             );
           })}
-        </div>
+        </div> */}
 
         {/* Main Embedded 360° Viewer Stage */}
         <div
@@ -204,13 +205,13 @@ export function Tour360Section({
               <span>{activeScene.description}</span>
             </div>
             <span className="font-mono-code text-[11px] text-[#C6EA8F]">
-              Nguồn 360° sẵn sàng thay tại src/data/site.ts → public/tour360/
+              Tour 360° đa điểm siêu nét · Quản trị nội dung tại /admin/tours
             </span>
           </div>
         </div>
 
         {/* Scene Cards Rail (.mrail) — Clicking opens full 360° detail page cloned from greenvn/#m-01 */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {safeScenes.map((scene) => (
             <Link
               key={scene.id}
