@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   title: "CANTHO GREEN EXPO 2027 — Triển lãm Số 3D, AR & Tour 360° Cần Thơ",
   description:
     "Không gian triển lãm số CANTHO GREEN EXPO 2027: Trải nghiệm Cần Thơ qua Tour 360° sống động và khám phá sản phẩm trưng bày 3D, AR kèm thuyết minh âm thanh AI.",
-  icons: {
-    icon: "/logo_ct.webp",
-  },
 };
 
 const themeInitScript = `

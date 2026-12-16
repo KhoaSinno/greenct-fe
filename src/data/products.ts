@@ -36,7 +36,7 @@ export const PRODUCT_CATEGORIES: {
   label: string;
   dotColor?: string;
 }[] = [
-  { id: "all", label: "Tất cả sản phẩm (6)" },
+  { id: "all", label: "Tất cả sản phẩm (8)" },
   { id: "agri", label: "Khu 1 · Vườn xanh nông nghiệp", dotColor: "var(--orn)" },
   { id: "eco", label: "Khu 2 · Công viên & Làng hoa", dotColor: "var(--forest)" },
   { id: "craft", label: "Khu 3 · Trà đạo & Mỹ nghệ", dotColor: "var(--craft)" },
@@ -256,6 +256,74 @@ export const PRODUCTS: ProductItem[] = [
     glbInfo: {
       triangles: "48,500",
       dimensions: "0.24m × 0.16m × 0.11m",
+      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+    },
+  },
+
+  // ================= 2 SẢN PHẨM MỚI HOÀN THIỆN BỘ 8 MẪU 3D =================
+  {
+    slug: "dia-mut-nong-san-ngoc-trai",
+    name: "Đĩa Mứt & Nông Sản Ống Ánh Ngọc Trai Tây Đô",
+    category: "craft",
+    categoryLabel: "Khu 3 · Trà đạo & Mỹ nghệ",
+    categoryColor: "var(--craft)",
+    origin: "Quận Ninh Kiều, TP. Cần Thơ",
+    verified: true,
+    verifiedLabel: "Khu 4 · Thủ công Mỹ nghệ",
+    image: "/images/prod-dia-ngoc-trai.webp",
+    summary:
+      "Bộ đĩa đồng mạ thủ công kèm nắp vòm thủy tinh ánh xà cừ ngũ sắc dùng bài trí trái cây và mứt đặc sản miệt vườn trong không gian thưởng trà.",
+    story:
+      "Kết hợp tinh tế giữa đĩa kim loại chế tác thủ công và nắp thủy tinh phủ hiệu ứng ánh xà cừ (Iridescence) bảo quản hương vị trái cây, ô-liu và mứt đặc sản miệt vườn. Khi xoay mô hình 3D hoặc xem AR, lớp vòm kính phản xạ ánh sáng đổi sắc cực kỳ sống động trên mọi thiết bị.",
+    ttsScript:
+      "Chào mừng bạn đến với sản phẩm Đĩa Mứt và Nông Sản Ống Ánh Ngọc Trai Tây Đô. Bộ sản phẩm gồm đĩa đồng thủ công cùng nắp vòm thủy tinh ánh xà cừ sang trọng, dùng bài trí mứt và nông sản đặc sản trong không gian thưởng trà xanh. Hãy bấm Xem 3D hoặc Xem AR để chiêm ngưỡng hiệu ứng ánh ngũ sắc tinh tế trên từng góc xoay.",
+    producer: "Xưởng Thủ công Mỹ nghệ & Quà tặng Tây Đô",
+    moq: "25 bộ / đơn hàng nhà hàng & quà tặng",
+    certification: "OCOP 4 Sao · Thủ công Cao cấp",
+    traceabilityCode: "CTGE-2027-K4-01",
+    traceabilitySteps: [
+      { step: "Chế tác đĩa đồng", detail: "Rèn và đánh bóng bề mặt ánh vàng ấm cổ điển" },
+      { step: "Thổi vòm kính xà cừ", detail: "Tạo hiệu ứng phản quang ngũ sắc bảo vệ thực phẩm sạch" },
+      { step: "Tuyển chọn đặc sản", detail: "Bài trí trái cây và mứt miệt vườn đạt chuẩn an toàn" },
+      { step: "Số hóa 3D Iridescence", detail: "Chuẩn PBR ánh xà cừ siêu nhẹ 5.0 MB cho Web & Mobile AR" },
+    ],
+    glb: `${KHRONOS_CDN}/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives.glb`,
+    glbInfo: {
+      triangles: "26,400",
+      dimensions: "0.28m × 0.22m × 0.28m",
+      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+    },
+  },
+  {
+    slug: "ghe-thu-gian-noi-that-xanh",
+    name: "Ghế Thư Giãn Gỗ Tự Nhiên & Vải Nhung Sinh Thái",
+    category: "eco",
+    categoryLabel: "Khu 2 · Công viên & Làng hoa",
+    categoryColor: "var(--forest)",
+    origin: "Quận Cái Răng, TP. Cần Thơ",
+    verified: true,
+    verifiedLabel: "Khu 3 · Nội thất Xanh",
+    image: "/images/prod-ghe-thu-gian.webp",
+    summary:
+      "Mẫu ghế thư giãn khung gỗ tự nhiên kết hợp đệm vải nhung sinh thái mềm mịn, thiết kế tối giản dành cho không gian nghỉ dưỡng xanh và phòng trà.",
+    story:
+      "Sản phẩm nội thất sinh thái sử dụng gỗ rừng trồng đạt chuẩn bền vững kết hợp bề mặt vải nhung mềm mại có hiệu ứng bắt sáng nhẹ (Sheen) và gam màu đất nung ấm áp. Nhờ công nghệ AR tỷ lệ 1:1, khách tham quan có thể đặt thử chiếc ghế ngay vào phòng khách hoặc hiên nhà trước khi lựa chọn.",
+    ttsScript:
+      "Xin giới thiệu Ghế Thư Giãn Gỗ Tự Nhiên và Vải Nhung Sinh Thái thuộc không gian nghỉ dưỡng xanh của CANTHO GREEN EXPO 2027. Chiếc ghế kết hợp khung gỗ rừng trồng bền vững cùng đệm vải nhung màu đất nung êm ái. Với dung lượng chỉ 3,7 megabyte, bạn hãy mở Xem AR để đặt thử chiếc ghế đúng tỷ lệ thực tế vào không gian nhà mình.",
+    producer: "Xưởng Nội thất Gỗ Sinh Thái Miền Tây",
+    moq: "10 sản phẩm / đơn hàng dự án nghỉ dưỡng",
+    certification: "Gỗ bền vững FSC · Vải sinh thái",
+    traceabilityCode: "CTGE-2027-K3-03",
+    traceabilitySteps: [
+      { step: "Gỗ rừng trồng FSC", detail: "Gia công khung chân gỗ tự nhiên chắc chắn, xử lý chống ẩm" },
+      { step: "Đệm vải nhung xanh", detail: "Vải sợi tái chế mềm mịn, thân thiện làn da và môi trường" },
+      { step: "Thiết kế công thái học", detail: "Tựa lưng uốn cong nhẹ tối ưu cho không gian nghỉ dưỡng" },
+      { step: "Đặt thử AR 1:1", detail: "Mô hình GLB 3.7 MB siêu nhẹ, chuẩn tỷ lệ phòng khách" },
+    ],
+    glb: `${KHRONOS_CDN}/SheenChair/glTF-Binary/SheenChair.glb`,
+    glbInfo: {
+      triangles: "29,100",
+      dimensions: "0.78m × 0.72m × 0.68m",
       format: "GLB (Web/Android) + Auto USDZ (iOS)",
     },
   },

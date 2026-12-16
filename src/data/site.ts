@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
   eyebrow: "CANTHO GREEN EXPO 2027 · Thành phố Cần Thơ · Triển lãm Số 3D / AR / 360°",
   heroTitle: "CANTHO GREEN EXPO 2027",
   heroSubtitle:
-    "Không gian triển lãm số Tây Đô — Khám phá 4 khu vực sinh thái xanh qua Tour 360° đa điểm tương tác siêu nét và trải nghiệm 6 sản phẩm trưng bày 3D, AR gắn kết trực tiếp với từng phân khu.",
+    "Không gian triển lãm số Tây Đô — Khám phá 4 khu vực sinh thái xanh qua Tour 360° đa điểm tương tác siêu nét và trải nghiệm 8 sản phẩm trưng bày 3D, AR gắn kết trực tiếp với từng phân khu.",
   eventDates: "19/03 – 26/09/2027",
   venue: "Trung tâm Xúc tiến Đầu tư – Thương mại & Hội chợ Triển lãm Cần Thơ",
   hours: "08:30 – 21:00 hằng ngày (Mở cửa trực tuyến 24/7)",
@@ -80,9 +80,9 @@ export const HOME_STATS = [
   },
   {
     id: "ocop",
-    value: "6 Mẫu 3D",
-    label: "Gắn kết theo từng khu vực",
-    sub: "Xoay 360° & đặt thử AR tỷ lệ 1:1",
+    value: "8 Mẫu 3D",
+    label: "Gắn kết 4 phân khu 360°",
+    sub: "2 sản phẩm 3D / mỗi khu · AR 1:1",
     kind: "ring" as const,
     percent: 100,
   },
@@ -271,8 +271,8 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Chào mừng bạn đến với Khu 3: Không Gian Nghỉ Dưỡng và Đồi Xanh Sinh Thái. Bạn đang trải nghiệm mô hình du lịch sinh thái gần gũi thiên nhiên qua góc nhìn 360 độ đa điểm sắc nét. Hãy bấm các điểm di chuyển trong tour để tham quan khuôn viên và xem 2 mẫu 3D đặc trưng ở bên dưới.",
     relatedProductSlugs: [
-      "den-bao-thuong-ho-cai-rang",
-      "khay-may-tre-dan-nong-san-xanh",
+      "ghe-thu-gian-noi-that-xanh",
+      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
     ],
   },
   {
@@ -333,8 +333,8 @@ export const TOUR_360_SCENES: TourScene[] = [
     ttsScript:
       "Chào mừng bạn đến với Khu 4: Vườn Nhiệt Đới và Không Gian Thưởng Trà tại CANTHO GREEN EXPO 2027. Hãy xoay khung hình 360 độ và bấm vào các điểm di chuyển để dạo quanh khu vườn nhiệt đới xanh mát, hồ nước trong vắt, và khám phá 2 tác phẩm 3D tinh tế của không gian này là Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công Tây Đô.",
     relatedProductSlugs: [
-      "lo-hoa-nghe-thuat-lang-hoa-mien-tay",
       "tach-tra-su-miet-vuon-tay-do",
+      "dia-mut-nong-san-ngoc-trai",
     ],
   },
 ];
