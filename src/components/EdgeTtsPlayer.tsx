@@ -222,7 +222,7 @@ export function EdgeTtsPlayer({
                 className="text-sm font-extrabold truncate"
                 style={{ color: "var(--green-ink)" }}
               >
-                Nghe giới thiệu sản phẩm (Edge TTS)
+                Nghe giới thiệu sản phẩm
               </span>
               {status === "playing" && (
                 <span className="inline-flex items-end gap-0.5 h-3.5 ml-1">
@@ -243,14 +243,12 @@ export function EdgeTtsPlayer({
             </div>
             <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
               {status === "loading"
-                ? "Đang tổng hợp giọng đọc AI tiếng Việt..."
+                ? "Đang chuẩn bị giọng đọc tiếng Việt..."
                 : status === "playing"
-                  ? engineUsed === "edge"
-                    ? "Đang phát thuyết minh bằng Microsoft Edge Neural TTS"
-                    : "Đang phát thuyết minh bằng giọng trình duyệt"
+                  ? "Đang phát thuyết minh tiếng Việt"
                   : status === "paused"
                     ? "Đã tạm dừng — bấm Phát để nghe tiếp"
-                    : "Bấm nút Phát để nghe thuyết minh tự động về sản phẩm"}
+                    : "Bấm nút Phát để nghe thuyết minh giới thiệu sản phẩm"}
             </p>
           </div>
         </div>

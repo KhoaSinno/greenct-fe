@@ -205,7 +205,7 @@ export function Tour360Section({
               <span>{activeScene.description}</span>
             </div>
             <span className="font-mono-code text-[11px] text-[#C6EA8F]">
-              Tour 360° đa điểm siêu nét · Quản trị nội dung tại /admin/tours
+              Kéo để xoay 360° · Bấm mũi tên trên khung hình để di chuyển qua các điểm tham quan
             </span>
           </div>
         </div>

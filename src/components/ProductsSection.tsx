@@ -264,7 +264,7 @@ export function ProductsSection({ products = PRODUCTS }: ProductsSectionProps) {
                       }}
                     >
                       <Volume2 className="h-3 w-3" />
-                      Edge TTS
+                      Thuyết minh
                     </span>
                   </div>
 

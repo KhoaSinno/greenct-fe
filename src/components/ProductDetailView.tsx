@@ -142,28 +142,28 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             </div>
 
             <div
-              className="rounded-[12px] p-3 text-xs space-y-1"
+              className="rounded-[12px] p-3 text-xs space-y-1.5"
               style={{
                 background: "var(--surface-2)",
                 color: "var(--muted)",
               }}
             >
-              <div className="flex justify-between">
-                <span>Định dạng hỗ trợ:</span>
-                <strong style={{ color: "var(--ink)" }}>
-                  {product.glbInfo.format}
-                </strong>
-              </div>
-              <div className="flex justify-between">
-                <span>Kích thước chuẩn AR:</span>
-                <strong style={{ color: "var(--ink)" }}>
+              <div className="flex justify-between gap-2">
+                <span>Kích thước sản phẩm:</span>
+                <strong className="text-right" style={{ color: "var(--ink)" }}>
                   {product.glbInfo.dimensions}
                 </strong>
               </div>
-              <div className="flex justify-between">
-                <span>Chi tiết lưới 3D:</span>
-                <strong style={{ color: "var(--ink)" }}>
-                  {product.glbInfo.triangles} tam giác
+              <div className="flex justify-between gap-2">
+                <span>Xuất xứ:</span>
+                <strong className="text-right" style={{ color: "var(--ink)" }}>
+                  {product.origin}
+                </strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span>Thiết bị hỗ trợ:</span>
+                <strong className="text-right" style={{ color: "var(--ink)" }}>
+                  {product.glbInfo.format}
                 </strong>
               </div>
             </div>
@@ -314,7 +314,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 />
                 <div>
                   <div className="text-xs" style={{ color: "var(--muted)" }}>
-                    Số lượng đặt hàng tối thiểu (MOQ)
+                    Số lượng đặt hàng tối thiểu
                   </div>
                   <div className="font-bold">{product.moq}</div>
                 </div>
@@ -417,7 +417,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   {rel.name}
                 </h3>
                 <span className="text-xs" style={{ color: "var(--muted)" }}>
-                  3D · AR · Edge TTS
+                  Xem 3D · AR · Nghe thuyết minh
                 </span>
               </div>
             </Link>

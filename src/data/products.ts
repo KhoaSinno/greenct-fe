@@ -81,13 +81,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Nhân giống sạch", detail: "Tuyển chọn cây giống khỏe mạnh tại Khu 1 nhà lưới Phong Điền" },
       { step: "Giá thể hữu cơ", detail: "Sử dụng mụn dừa và phân trùn quế bản địa ĐBSCL" },
       { step: "Chăm sóc nhà lưới", detail: "Tưới nhỏ giọt tự động, giảm 40% lượng nước tiêu thụ" },
-      { step: "Số hóa 3D xuyên sáng", detail: "Chuẩn PBR tái hiện gân lá xuyên sáng mượt trên Web & AR" },
+      { step: "Trưng bày trực quan 3D", detail: "Tái hiện chân thực gân lá xuyên sáng dưới ánh nắng tự nhiên" },
     ],
     glb: `${KHRONOS_CDN}/DiffuseTransmissionPlant/glTF-Binary/DiffuseTransmissionPlant.glb`,
     glbInfo: {
-      triangles: "32,400",
-      dimensions: "0.28m × 0.42m × 0.28m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Rộng 28 cm × Cao 42 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
   {
@@ -114,13 +114,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Nguyên liệu mây tre", detail: "Thu hoạch tre mây tái tạo bền vững vùng Tây Nam Bộ" },
       { step: "Đan thủ công", detail: "Nghệ nhân đan mắt cáo chắc chắn, chịu lực tốt" },
       { step: "Phủ dầu sinh thái", detail: "Chống ẩm mốc tự nhiên, an toàn tiếp xúc thực phẩm" },
-      { step: "Số hóa 3D siêu nhẹ", detail: "Mô hình chỉ 1.2 MB tải tức thì, chuẩn tỷ lệ AR cầm tay" },
+      { step: "Trưng bày trực quan 3D", detail: "Quan sát rõ từng đường đan mây tre theo đúng kích thước thực" },
     ],
     glb: `${KHRONOS_CDN}/ClearcoatWicker/glTF-Binary/ClearcoatWicker.glb`,
     glbInfo: {
-      triangles: "16,200",
-      dimensions: "0.32m × 0.14m × 0.32m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Đường kính 32 cm × Cao 14 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
 
@@ -140,7 +140,7 @@ export const PRODUCTS: ProductItem[] = [
     story:
       "Lấy cảm hứng từ những thảm hoa rực rỡ tại Khu 2 Công Viên Xanh, chiếc lọ thủy tinh cầm tay được thổi từ phôi thủy tinh tái chế độ trong suốt cao. Khi mở 3D hoặc đặt AR lên bàn trà, bạn sẽ thấy rõ hiệu ứng khúc xạ ánh sáng tự nhiên qua lớp kính và sắc hoa tươi.",
     ttsScript:
-      "Xin giới thiệu sản phẩm thuộc Khu 2 Công Viên Xanh và Làng Hoa: Lọ Hoa Thủy Tinh Nghệ Thuật Làng Hoa Miền Tây. Bình được thổi từ thủy tinh tái chế trong suốt, nâng niu vẻ đẹp tự nhiên của hoa kiểng Cần Thơ. Với dung lượng chỉ 1,7 megabyte, bạn có thể mở Xem 3D hoặc Xem AR để đặt thử bình hoa ngay trên bàn của mình.",
+      "Xin giới thiệu sản phẩm thuộc Khu 2 Công Viên Xanh và Làng Hoa: Lọ Hoa Thủy Tinh Nghệ Thuật Làng Hoa Miền Tây. Bình được thổi từ thủy tinh tái chế trong suốt, nâng niu vẻ đẹp tự nhiên của hoa kiểng Cần Thơ. Bạn có thể mở Xem 3D hoặc đặt thử ngay lên bàn làm việc qua tính năng Xem AR.",
     producer: "HTX Sinh vật cảnh & Thủ công Xanh Cần Thơ",
     moq: "40 sản phẩm / đơn hàng trang trí",
     certification: "Sản phẩm Xanh Thân thiện Môi trường",
@@ -149,13 +149,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Thủy tinh tái chế", detail: "Tinh luyện phôi thủy tinh sạch đạt độ trong quang học" },
       { step: "Thổi tạo dáng", detail: "Tạo hình nhỏ gọn cầm vừa tay, dễ bài trí bàn trà" },
       { step: "Tuyển hoa Khu 2", detail: "Kết hợp cành hoa tươi từ các thảm hoa sinh thái Cần Thơ" },
-      { step: "Số hóa 3D/AR", detail: "Hiệu ứng khúc xạ thủy tinh chân thực trên Web & Mobile AR" },
+      { step: "Trưng bày trực quan 3D", detail: "Tái hiện ánh sáng xuyên qua thủy tinh trong suốt chân thực" },
     ],
     glb: `${KHRONOS_CDN}/GlassVaseFlowers/glTF-Binary/GlassVaseFlowers.glb`,
     glbInfo: {
-      triangles: "21,600",
-      dimensions: "0.16m × 0.28m × 0.16m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Đường kính 16 cm × Cao 28 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
   {
@@ -182,13 +182,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Tư liệu di sản", detail: "Phục dựng theo mẫu đèn bão truyền thống sông Cần Thơ" },
       { step: "Chế tác kim loại", detail: "Gia công khung kim loại chống gỉ và bầu kính chịu nhiệt" },
       { step: "Ứng dụng cảnh quan", detail: "Bố trí chiếu sáng nghệ thuật dọc lối đi Khu 2 Công Viên Xanh" },
-      { step: "Trưng bày AR 1:1", detail: "Chuẩn hóa tỷ lệ cầm tay cho Android và iPhone Quick Look" },
+      { step: "Trưng bày thực tế AR", detail: "Quan sát đúng kích thước thật trên cả điện thoại Android và iPhone" },
     ],
     glb: `${KHRONOS_CDN}/AnisotropyBarnLamp/glTF-Binary/AnisotropyBarnLamp.glb`,
     glbInfo: {
-      triangles: "24,800",
-      dimensions: "0.18m × 0.32m × 0.18m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Rộng 18 cm × Cao 32 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
 
@@ -206,7 +206,7 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       "Bộ tách trà sứ trắng ngọc kèm đĩa lót cầm tay tinh tế dùng tại nhà thủy tạ Khu 3, tôn vinh văn hóa thưởng trà sen và trà mãng cầu hiếu khách của người Tây Đô.",
     story:
-      "Giữa không gian mặt hồ điều hòa và mái gỗ nhà thủy tạ tại Khu 3, chén trà ấm là lời chào mộc mạc nhất dành cho du khách phương xa. Tách trà được tạo dáng thanh mảnh, lớp men sứ bán trong mờ giúp giữ nhiệt lâu và bắt sáng dịu nhẹ, đi kèm bản 3D siêu nhẹ chỉ 2.4 MB.",
+      "Giữa không gian mặt hồ điều hòa và mái gỗ nhà thủy tạ tại Khu 3, chén trà ấm là lời chào mộc mạc nhất dành cho du khách phương xa. Tách trà được tạo dáng thanh mảnh, lớp men sứ bán trong mờ giúp giữ nhiệt lâu và bắt sáng dịu nhẹ, dễ dàng xoay ngắm từng họa tiết hoa văn tinh xảo ở góc nhìn 3D.",
     ttsScript:
       "Chào mừng bạn đến với sản phẩm thuộc Khu 3 Không Gian Xanh và Trà Đạo: Tách Trà Sứ Thủ Công Miệt Vườn Tây Đô. Chiếc tách sứ trắng ngọc kèm đĩa lót có thiết kế nhỏ gọn cầm vừa tay, thường dùng thưởng thức trà sen và trà mãng cầu bên hồ thủy tạ Cần Thơ. Hãy mở Xem 3D hoặc Xem AR để chiêm ngưỡng lớp men sứ tinh tế.",
     producer: "Xưởng Gốm Sứ Nghệ thuật Bình Thủy",
@@ -221,9 +221,9 @@ export const PRODUCTS: ProductItem[] = [
     ],
     glb: `${KHRONOS_CDN}/DiffuseTransmissionTeacup/glTF-Binary/DiffuseTransmissionTeacup.glb`,
     glbInfo: {
-      triangles: "18,400",
-      dimensions: "0.14m × 0.09m × 0.14m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Đường kính 14 cm × Cao 9 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
   {
@@ -250,13 +250,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Ý tưởng Chín Rồng", detail: "Lấy cảm hứng từ 9 nhánh sông Cửu Long miền Tây Nam Bộ" },
       { step: "Điêu khắc tỉ mỉ", detail: "Chạm trổ chi tiết từng vảy rồng và đánh bóng sắc ngọc xanh" },
       { step: "Trưng bày Khu 3", detail: "Tác phẩm điểm nhấn tại nhà thủy tạ không gian xanh Á Đông" },
-      { step: "Số hóa 3D/AR", detail: "Hiệu ứng xuyên sáng ngọc chuẩn PBR cho Web, Android và iOS" },
+      { step: "Trưng bày trực quan 3D", detail: "Tái hiện sắc ngọc xuyên sáng sống động trên điện thoại và máy tính" },
     ],
     glb: `${KHRONOS_CDN}/DragonAttenuation/glTF-Binary/DragonAttenuation.glb`,
     glbInfo: {
-      triangles: "48,500",
-      dimensions: "0.24m × 0.16m × 0.11m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Dài 24 cm × Cao 16 cm × Rộng 11 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
 
@@ -274,7 +274,7 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       "Bộ đĩa đồng mạ thủ công kèm nắp vòm thủy tinh ánh xà cừ ngũ sắc dùng bài trí trái cây và mứt đặc sản miệt vườn trong không gian thưởng trà.",
     story:
-      "Kết hợp tinh tế giữa đĩa kim loại chế tác thủ công và nắp thủy tinh phủ hiệu ứng ánh xà cừ (Iridescence) bảo quản hương vị trái cây, ô-liu và mứt đặc sản miệt vườn. Khi xoay mô hình 3D hoặc xem AR, lớp vòm kính phản xạ ánh sáng đổi sắc cực kỳ sống động trên mọi thiết bị.",
+      "Kết hợp tinh tế giữa đĩa kim loại chế tác thủ công và nắp thủy tinh ánh xà cừ bảo quản hương vị trái cây, ô-liu và mứt đặc sản miệt vườn. Khi xoay mô hình 3D hoặc đặt thử ngoài thực tế qua AR, lớp vòm kính phản xạ ánh sáng đổi sắc cực kỳ sống động.",
     ttsScript:
       "Chào mừng bạn đến với sản phẩm Đĩa Mứt và Nông Sản Ống Ánh Ngọc Trai Tây Đô. Bộ sản phẩm gồm đĩa đồng thủ công cùng nắp vòm thủy tinh ánh xà cừ sang trọng, dùng bài trí mứt và nông sản đặc sản trong không gian thưởng trà xanh. Hãy bấm Xem 3D hoặc Xem AR để chiêm ngưỡng hiệu ứng ánh ngũ sắc tinh tế trên từng góc xoay.",
     producer: "Xưởng Thủ công Mỹ nghệ & Quà tặng Tây Đô",
@@ -285,13 +285,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Chế tác đĩa đồng", detail: "Rèn và đánh bóng bề mặt ánh vàng ấm cổ điển" },
       { step: "Thổi vòm kính xà cừ", detail: "Tạo hiệu ứng phản quang ngũ sắc bảo vệ thực phẩm sạch" },
       { step: "Tuyển chọn đặc sản", detail: "Bài trí trái cây và mứt miệt vườn đạt chuẩn an toàn" },
-      { step: "Số hóa 3D Iridescence", detail: "Chuẩn PBR ánh xà cừ siêu nhẹ 5.0 MB cho Web & Mobile AR" },
+      { step: "Trưng bày trực quan 3D", detail: "Tái hiện ánh xà cừ đổi sắc mượt mà trên điện thoại và máy tính" },
     ],
     glb: `${KHRONOS_CDN}/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives.glb`,
     glbInfo: {
-      triangles: "26,400",
-      dimensions: "0.28m × 0.22m × 0.28m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Đường kính 28 cm × Cao 22 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
   {
@@ -307,9 +307,9 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       "Mẫu ghế thư giãn khung gỗ tự nhiên kết hợp đệm vải nhung sinh thái mềm mịn, thiết kế tối giản dành cho không gian nghỉ dưỡng xanh và phòng trà.",
     story:
-      "Sản phẩm nội thất sinh thái sử dụng gỗ rừng trồng đạt chuẩn bền vững kết hợp bề mặt vải nhung mềm mại có hiệu ứng bắt sáng nhẹ (Sheen) và gam màu đất nung ấm áp. Nhờ công nghệ AR tỷ lệ 1:1, khách tham quan có thể đặt thử chiếc ghế ngay vào phòng khách hoặc hiên nhà trước khi lựa chọn.",
+      "Sản phẩm nội thất sinh thái sử dụng gỗ rừng trồng đạt chuẩn bền vững kết hợp bề mặt vải nhung mềm mại, bắt sáng dịu nhẹ với gam màu đất nung ấm áp. Nhờ công nghệ thực tế tăng cường (AR), khách tham quan có thể đặt thử chiếc ghế đúng kích thước thật ngay vào phòng khách hoặc hiên nhà.",
     ttsScript:
-      "Xin giới thiệu Ghế Thư Giãn Gỗ Tự Nhiên và Vải Nhung Sinh Thái thuộc không gian nghỉ dưỡng xanh của CANTHO GREEN EXPO 2027. Chiếc ghế kết hợp khung gỗ rừng trồng bền vững cùng đệm vải nhung màu đất nung êm ái. Với dung lượng chỉ 3,7 megabyte, bạn hãy mở Xem AR để đặt thử chiếc ghế đúng tỷ lệ thực tế vào không gian nhà mình.",
+      "Xin giới thiệu Ghế Thư Giãn Gỗ Tự Nhiên và Vải Nhung Sinh Thái thuộc không gian nghỉ dưỡng xanh của CANTHO GREEN EXPO 2027. Chiếc ghế kết hợp khung gỗ rừng trồng bền vững cùng đệm vải nhung màu đất nung êm ái. Hãy mở Xem AR trên điện thoại để đặt thử chiếc ghế đúng tỷ lệ thực tế vào không gian nhà mình.",
     producer: "Xưởng Nội thất Gỗ Sinh Thái Miền Tây",
     moq: "10 sản phẩm / đơn hàng dự án nghỉ dưỡng",
     certification: "Gỗ bền vững FSC · Vải sinh thái",
@@ -318,13 +318,13 @@ export const PRODUCTS: ProductItem[] = [
       { step: "Gỗ rừng trồng FSC", detail: "Gia công khung chân gỗ tự nhiên chắc chắn, xử lý chống ẩm" },
       { step: "Đệm vải nhung xanh", detail: "Vải sợi tái chế mềm mịn, thân thiện làn da và môi trường" },
       { step: "Thiết kế công thái học", detail: "Tựa lưng uốn cong nhẹ tối ưu cho không gian nghỉ dưỡng" },
-      { step: "Đặt thử AR 1:1", detail: "Mô hình GLB 3.7 MB siêu nhẹ, chuẩn tỷ lệ phòng khách" },
+      { step: "Đặt thử ngoài thực tế", detail: "Hỗ trợ đặt thử đúng kích thước thật vào không gian sống qua AR" },
     ],
     glb: `${KHRONOS_CDN}/SheenChair/glTF-Binary/SheenChair.glb`,
     glbInfo: {
-      triangles: "29,100",
-      dimensions: "0.78m × 0.72m × 0.68m",
-      format: "GLB (Web/Android) + Auto USDZ (iOS)",
+      triangles: "Độ nét cao",
+      dimensions: "Rộng 78 cm × Sâu 72 cm × Cao 68 cm",
+      format: "Điện thoại & Máy tính",
     },
   },
 ];

@@ -22,7 +22,7 @@ export function StatsStrip() {
             className="font-cond text-xs font-bold uppercase tracking-wider"
             style={{ color: "var(--muted)" }}
           >
-            DEMO CANTHO GREEN EXPO 2027
+            CANTHO GREEN EXPO 2027
           </span>
         </div>
 

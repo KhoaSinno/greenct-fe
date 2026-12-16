@@ -48,7 +48,7 @@ export const SITE_CONFIG = {
   eventDates: "19/03 – 26/09/2027",
   venue: "Trung tâm Xúc tiến Đầu tư – Thương mại & Hội chợ Triển lãm Cần Thơ",
   hours: "08:30 – 21:00 hằng ngày (Mở cửa trực tuyến 24/7)",
-  organizer: "Ban Tổ chức CANTHO GREEN EXPO 2027 · Phiên bản Demo Tích hợp CMS",
+  organizer: "Ban Tổ chức CANTHO GREEN EXPO 2027 · Thành phố Cần Thơ",
   hashtag: "#CanThoGreenExpo2027 #TayDoXanh #3DAR360",
   defaultTour360Url: "https://tour.panoee.net/lang-son/634c3c6e6f1eac7d24079ed6",
 };
@@ -57,32 +57,32 @@ export const HOME_STATS = [
   {
     id: "models",
     value: "3D · AR",
-    label: "Khớp 100% Web · Android · iOS",
-    sub: "GLB chuẩn PBR + Auto USDZ",
+    label: "Tương thích mọi thiết bị",
+    sub: "Điện thoại Android · iPhone · Máy tính",
     kind: "ring" as const,
     percent: 96,
   },
   {
     id: "tour360",
     value: "4 Khu 360°",
-    label: "Tour đa điểm siêu nét",
-    sub: "Di chuyển từng cảnh & tương tác trực tiếp",
+    label: "Không gian tham quan 4K",
+    sub: "Di chuyển trực quan qua nhiều điểm cảnh",
     kind: "bar" as const,
     percent: 95,
   },
   {
     id: "tts",
-    value: "TTS AI",
-    label: "Thuyết minh tiếng Việt",
-    sub: "Phát nhanh & hỗ trợ cache MP3",
+    value: "Thuyết minh",
+    label: "Giọng đọc AI tiếng Việt",
+    sub: "Hỗ trợ giọng nam và nữ tự nhiên",
     kind: "bars" as const,
     bars: [42, 68, 95, 76, 88],
   },
   {
     id: "ocop",
-    value: "8 Mẫu 3D",
+    value: "8 Sản phẩm",
     label: "Gắn kết 4 phân khu 360°",
-    sub: "2 sản phẩm 3D / mỗi khu · AR 1:1",
+    sub: "Xoay ngắm 3D & đặt thử ngoài thực tế",
     kind: "ring" as const,
     percent: 100,
   },
@@ -94,29 +94,29 @@ export const TOUR_360_SCENES: TourScene[] = [
     number: "01",
     title: "Khu 1 · Không Gian Di Sản & Kiến Trúc Xanh",
     tagline: "Hành trình 360° đa điểm chạm qua không gian cổng di sản, thảm cây xanh và cảnh quan thiên nhiên",
-    location: "Phân khu Triển lãm 01 · Không gian mẫu 360°",
+    location: "Phân khu Triển lãm 01 · Không gian 360°",
     zone: "Di sản & Cây xanh",
     zoneColor: "var(--agri)",
     thumbnail: "/images/tour-360-1.webp",
     tourUrl: "https://tour.panoee.net/lang-son/634c3c6e6f1eac7d24079ed6",
     description:
-      "Tour 360° đa điểm siêu nét tích hợp bản đồ, góc nhìn trên cao và các điểm di chuyển trực tiếp giữa không gian kiến trúc văn hóa và cảnh quan xanh.",
+      "Tour 360° siêu nét tích hợp bản đồ, góc nhìn toàn cảnh trên cao và các điểm di chuyển trực tiếp giữa không gian kiến trúc văn hóa và cảnh quan xanh.",
     intro:
-      "Khu 1 mở ra không gian thực tế ảo 360° đa điểm chạm với độ phân giải multi-res sắc nét, cho phép khách tham quan tự do di chuyển qua từng lối đi, ngắm toàn cảnh mảng xanh cùng kiến trúc di sản truyền thống. Không gian kết nối trực tiếp với 2 sản phẩm 3D biểu trưng cho văn hóa và di sản Tây Đô.",
+      "Khu 1 mở ra không gian thực tế ảo 360° sắc nét, cho phép khách tham quan tự do di chuyển qua từng lối đi, ngắm toàn cảnh mảng xanh cùng kiến trúc di sản truyền thống. Không gian kết nối trực tiếp với 2 sản phẩm 3D biểu trưng cho văn hóa và di sản Tây Đô.",
     storyLead:
-      "Số hóa không gian văn hóa, di sản và cảnh quan xanh bằng Tour 360° đa điểm giúp du khách cảm nhận trọn vẹn chiều sâu triển lãm từ xa.",
+      "Số hóa không gian văn hóa, di sản và cảnh quan xanh bằng Tour 360° giúp du khách cảm nhận trọn vẹn chiều sâu triển lãm từ xa.",
     storyBlocks: [
       {
         heading: "Di chuyển đa cảnh mượt mà như ngoài thực tế",
-        body: "Hệ thống điểm chạm (hotspot) trực tiếp trên mặt đất và góc nhìn toàn cảnh trên không cho phép chuyển cảnh liên hoàn, phóng to từng chi tiết kiến trúc và tán cây xanh không vỡ nét.",
+        body: "Các điểm chạm trực tiếp trên mặt đất và góc nhìn toàn cảnh trên cao cho phép chuyển cảnh liên hoàn, phóng to từng chi tiết kiến trúc và tán cây xanh mà vẫn giữ nguyên độ sắc nét.",
       },
       {
         heading: "Giao diện tiếng Việt trực quan & giàu tương tác",
-        body: "Tích hợp thanh chọn cảnh, bản đồ định vị, thông tin giới thiệu điểm đến và âm thanh không gian, tạo chuẩn mẫu tham chiếu cho hệ thống Tour 360° của CANTHO GREEN EXPO 2027.",
+        body: "Tích hợp thanh chọn cảnh, bản đồ định vị, thông tin giới thiệu điểm đến và âm thanh không gian, mang lại trải nghiệm tham quan trực tuyến sống động cho CANTHO GREEN EXPO 2027.",
       },
       {
         heading: "Gắn kết tác phẩm 3D Di sản & Mỹ nghệ",
-        body: "Từ phân khu di sản xanh này, khách tham quan mở ngay 2 mô hình 3D đặc sắc là Tượng Rồng Ngọc Mỹ Nghệ Cửu Long và Đèn Bão Thương Hồ để xoay ngắm hoặc đặt thử AR.",
+        body: "Từ phân khu di sản xanh này, khách tham quan mở ngay 2 mô hình 3D đặc sắc là Tượng Rồng Ngọc Mỹ Nghệ Cửu Long và Đèn Bão Thương Hồ để xoay ngắm hoặc đặt thử ngoài thực tế.",
       },
     ],
     steps: [
@@ -140,9 +140,9 @@ export const TOUR_360_SCENES: TourScene[] = [
       },
     ],
     metrics: [
-      { value: "Multi-Res", label: "Ảnh toàn cảnh đa phân giải siêu nét" },
+      { value: "Độ nét 4K", label: "Hình ảnh toàn cảnh rõ tới từng chi tiết" },
       { value: "Đa điểm", label: "Di chuyển tự do giữa nhiều cảnh thực tế" },
-      { value: "2 Mẫu 3D", label: "Tượng Rồng Ngọc & Đèn Bão Di Sản" },
+      { value: "2 Sản phẩm", label: "Tượng Rồng Ngọc & Đèn Bão Di Sản" },
     ],
     ttsScript:
       "Chào mừng bạn đến với Khu 1: Không Gian Di Sản và Kiến Trúc Xanh trong triển lãm số CANTHO GREEN EXPO 2027. Bạn có thể kéo xoay toàn cảnh, bấm trực tiếp vào các điểm mũi tên trên mặt đất để di chuyển qua nhiều góc nhìn khác nhau, và khám phá 2 sản phẩm 3D di sản bên dưới.",
@@ -156,7 +156,7 @@ export const TOUR_360_SCENES: TourScene[] = [
     number: "02",
     title: "Khu 2 · Khu Sinh Thái Nguồn Nước & Rừng Xanh",
     tagline: "Khám phá dòng nước tự nhiên nhiều tầng giữa hệ sinh thái rừng nhiệt đới và thảm thực vật xanh",
-    location: "Phân khu Triển lãm 02 · Không gian mẫu 360°",
+    location: "Phân khu Triển lãm 02 · Không gian 360°",
     zone: "Sinh thái rừng nước",
     zoneColor: "var(--forest)",
     thumbnail: "/images/tour-360-2.webp",
@@ -202,9 +202,9 @@ export const TOUR_360_SCENES: TourScene[] = [
       },
     ],
     metrics: [
-      { value: "4K+ 360°", label: "Độ sắc nét chuẩn đa phân giải" },
+      { value: "4K 360°", label: "Độ sắc nét toàn cảnh sống động" },
       { value: "100%", label: "Không gian mặt nước & rừng cây tự nhiên" },
-      { value: "2 Mẫu 3D", label: "Cây Kiểng Sinh Thái & Khay Mây Tre" },
+      { value: "2 Sản phẩm", label: "Cây Kiểng Sinh Thái & Khay Mây Tre" },
     ],
     ttsScript:
       "Chào mừng bạn đến với Khu 2: Khu Sinh Thái Nguồn Nước và Rừng Xanh tại CANTHO GREEN EXPO 2027. Không gian 360 độ tái hiện sống động hệ sinh thái nước trong lành giữa thảm thực vật nhiệt đới. Hãy bấm vào các nút di chuyển trong tour để thay đổi vị trí tham quan và khám phá 2 sản phẩm 3D xanh bên dưới.",
@@ -218,7 +218,7 @@ export const TOUR_360_SCENES: TourScene[] = [
     number: "03",
     title: "Khu 3 · Không Gian Nghỉ Dưỡng & Đồi Xanh Sinh Thái",
     tagline: "Mô hình du lịch sinh thái bền vững giữa đồi cây xanh, lối dạo tự nhiên và không gian mở",
-    location: "Phân khu Triển lãm 03 · Không gian mẫu 360°",
+    location: "Phân khu Triển lãm 03 · Không gian 360°",
     zone: "Du lịch sinh thái",
     zoneColor: "var(--orn)",
     thumbnail: "/images/tour-360-3.webp",
@@ -235,7 +235,7 @@ export const TOUR_360_SCENES: TourScene[] = [
         body: "Các khu lưu trú sinh thái và lối dạo được bố trí nương theo cảnh quan tự nhiên, giữ nguyên thảm cỏ và tán cây xanh nhằm giảm tối đa tác động đến môi trường.",
       },
       {
-        heading: "Hành trình tham quan đa node linh hoạt",
+        heading: "Hành trình tham quan linh hoạt nhiều điểm dừng",
         body: "Người dùng dễ dàng đi từ khu vực lối vào, sân sinh hoạt ngoài trời đến từng không gian nghỉ dưỡng chỉ bằng một cú chạm vào các điểm mũi tên trên màn hình 360°.",
       },
       {
@@ -258,15 +258,15 @@ export const TOUR_360_SCENES: TourScene[] = [
       },
       {
         index: 3,
-        title: "Đặt thử 3D/AR phụ kiện sinh thái",
-        detail: "Trải nghiệm mô hình 3D Đèn Bão Thương Hồ và Khay Mây Tre Đan với tỷ lệ cầm tay chuẩn xác.",
+        title: "Đặt thử phụ kiện & nội thất sinh thái",
+        detail: "Trải nghiệm mô hình 3D Ghế Thư Giãn và Lọ Hoa Thủy Tinh với kích thước thực tế ngoài không gian.",
         nodeHash: "#step3",
       },
     ],
     metrics: [
       { value: "Đa cảnh", label: "Di chuyển tự do từ lối dạo đến khu nghỉ" },
-      { value: "Eco Style", label: "Mô hình du lịch sinh thái giảm phát thải" },
-      { value: "2 Mẫu 3D", label: "Đèn Bão Sinh Thái & Khay Mây Tre Đan" },
+      { value: "Sinh thái", label: "Mô hình du lịch xanh giảm phát thải" },
+      { value: "2 Sản phẩm", label: "Ghế Thư Giãn & Lọ Hoa Thủy Tinh" },
     ],
     ttsScript:
       "Chào mừng bạn đến với Khu 3: Không Gian Nghỉ Dưỡng và Đồi Xanh Sinh Thái. Bạn đang trải nghiệm mô hình du lịch sinh thái gần gũi thiên nhiên qua góc nhìn 360 độ đa điểm sắc nét. Hãy bấm các điểm di chuyển trong tour để tham quan khuôn viên và xem 2 mẫu 3D đặc trưng ở bên dưới.",
@@ -280,7 +280,7 @@ export const TOUR_360_SCENES: TourScene[] = [
     number: "04",
     title: "Khu 4 · Vườn Nhiệt Đới & Không Gian Thưởng Trà",
     tagline: "Khu vườn nhiệt đới xanh mướt, mặt hồ thư giãn và nghệ thuật bài trí hoa kiểng – trà đạo",
-    location: "Phân khu Triển lãm 04 · Không gian mẫu 360°",
+    location: "Phân khu Triển lãm 04 · Không gian 360°",
     zone: "Vườn xanh & Trà đạo",
     zoneColor: "var(--craft)",
     thumbnail: "/images/tour-360-4.webp",
@@ -302,7 +302,7 @@ export const TOUR_360_SCENES: TourScene[] = [
       },
       {
         heading: "Tôn vinh nghệ thuật bài trí Hoa & Trà Đạo",
-        body: "Hai sản phẩm 3D Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công được số hóa vật liệu xuyên sáng PBR, sẵn sàng để đặt thử AR trên bàn trà thực tế.",
+        body: "Hai sản phẩm 3D Tách Trà Sứ Thủ Công và Đĩa Mứt Ngọc Trai Tây Đô được tái hiện sắc nét từng hoa văn men rạn và ánh xà cừ, sẵn sàng đặt thử lên bàn trà thật qua AR.",
       },
     ],
     steps: [
@@ -320,18 +320,18 @@ export const TOUR_360_SCENES: TourScene[] = [
       },
       {
         index: 3,
-        title: "Trải nghiệm 3D Lọ Hoa & Tách Trà Sứ",
+        title: "Trải nghiệm 3D Trà Đạo & Mỹ nghệ",
         detail: "Mở xem 3D, đặt thử AR và nghe thuyết minh tiếng Việt cho 2 sản phẩm tinh hoa của Khu 4.",
         nodeHash: "#step3",
       },
     ],
     metrics: [
-      { value: "HDR 360°", label: "Ánh sáng & chi tiết khu vườn cực sắc nét" },
-      { value: "Trong · Ngoài", label: "Di chuyển liền mạch từ vườn vào nội thất" },
-      { value: "2 Mẫu 3D", label: "Lọ Hoa Thủy Tinh & Tách Trà Sứ Tây Đô" },
+      { value: "Độ nét 4K", label: "Ánh sáng & chi tiết khu vườn cực sắc nét" },
+      { value: "Không gian mở", label: "Di chuyển liền mạch từ vườn vào nội thất" },
+      { value: "2 Sản phẩm", label: "Tách Trà Sứ & Đĩa Mứt Ngọc Trai" },
     ],
     ttsScript:
-      "Chào mừng bạn đến với Khu 4: Vườn Nhiệt Đới và Không Gian Thưởng Trà tại CANTHO GREEN EXPO 2027. Hãy xoay khung hình 360 độ và bấm vào các điểm di chuyển để dạo quanh khu vườn nhiệt đới xanh mát, hồ nước trong vắt, và khám phá 2 tác phẩm 3D tinh tế của không gian này là Lọ Hoa Thủy Tinh Nghệ Thuật và Tách Trà Sứ Thủ Công Tây Đô.",
+      "Chào mừng bạn đến với Khu 4: Vườn Nhiệt Đới và Không Gian Thưởng Trà tại CANTHO GREEN EXPO 2027. Hãy xoay khung hình 360 độ và bấm vào các điểm di chuyển để dạo quanh khu vườn nhiệt đới xanh mát, hồ nước trong vắt, và khám phá 2 tác phẩm 3D tinh tế của không gian này là Tách Trà Sứ Thủ Công Tây Đô và Đĩa Mứt Ngọc Trai.",
     relatedProductSlugs: [
       "tach-tra-su-miet-vuon-tay-do",
       "dia-mut-nong-san-ngoc-trai",

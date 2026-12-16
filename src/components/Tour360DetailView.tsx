@@ -682,7 +682,7 @@ export function Tour360DetailView({
                           style={{ color: "var(--muted)" }}
                         >
                           <Volume2 className="h-3 w-3 text-[var(--green)]" />
-                          <span>Xem 3D, AR &amp; Nghe Edge TTS</span>
+                          <span>Xem 3D, AR &amp; Nghe thuyết minh</span>
                         </div>
                       </div>
                     </Link>

@@ -222,15 +222,14 @@ export function ModelViewerModal({
               }}
             >
               {arMessage ||
-                "Hỗ trợ AR gốc trên Android (Scene Viewer / GLB) và iPhone/iPad (AR Quick Look / USDZ). Trên điện thoại, bấm nút 'Mở AR trên điện thoại' ở góc dưới phải khung 3D để đặt vật thể vào không gian thực."}
+                "Hỗ trợ trải nghiệm thực tế tăng cường (AR) trực tiếp trên cả điện thoại Android và iPhone. Khi mở bằng điện thoại, bấm nút 'Mở AR trên điện thoại' ở góc dưới phải khung hình để đặt sản phẩm vào không gian thật."}
             </div>
           ) : (
             <p
               className="text-center text-xs"
               style={{ color: "var(--muted)" }}
             >
-              Kéo chuột hoặc chạm để xoay 360° · Cuộn/chụm ngón để phóng to · Chuẩn{" "}
-              <span className="font-semibold">{product.glbInfo.format}</span>
+              Kéo chuột hoặc chạm tay để xoay 360° · Cuộn hoặc chụm hai ngón để phóng to, thu nhỏ
             </p>
           )}
 

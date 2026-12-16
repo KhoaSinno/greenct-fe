@@ -75,13 +75,12 @@ function mapDbProductToItem(row: {
       triangles:
         typeof meta.triangles === "number"
           ? meta.triangles.toLocaleString("vi-VN")
-          : meta.triangles || "Chưa rõ",
-      dimensions: meta.dimensions || "Chuẩn tỷ lệ AR",
+          : meta.triangles || "Độ nét cao",
+      dimensions: meta.dimensions || "Kích thước tiêu chuẩn",
       format:
-        meta.format ||
-        (row.usdzUrl
-          ? "GLB (Android/Web) + USDZ (iOS)"
-          : "GLB (Android/Web)"),
+        meta.format && !/glb|usdz/i.test(meta.format)
+          ? meta.format
+          : "Điện thoại & Máy tính",
     },
   };
 }
